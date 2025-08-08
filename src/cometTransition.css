@@ -3,29 +3,6 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: #000;
-  overflow: hidden;
   pointer-events: none;
   z-index: 9999;
-}
-
-.comet {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 20px 40px white;
-  right: -10vw;
-  animation: comet-move 1.3s linear forwards;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes comet-move {
-  from {
-    transform: translate(0, -10vh);
-  }
-  to {
-    transform: translate(-120vw, 120vh);
-  }
 }
