@@ -1,33 +1,38 @@
 import { useState, useEffect, useCallback } from 'react'
 import './TeamCarousel.css'
 
-const teamMembers = [
-  {
-    name: '主題娃娃',
-    role: 'Theme Doll',
-    img: 'https://cdn.discordapp.com/attachments/1337350049109118986/1402392302424428695/wan.png?ex=6896621c&is=6895109c&hm=9e5ca731a64f6096c9d28e9eb50087a0ca58ceb2de612b6cf9cf3c48bf012ea9&',
-  },
-  {
-    name: '地圖畫',
-    role: 'Map Art',
-    img: 'https://media.discordapp.net/attachments/891824277882556427/1348307718682710097/X90fuEcTpO05AAAAAElFTkSuQmCC.png?ex=6896b82a&is=689566aa&hm=4e726f0daf3f8eb2b849015129a32c3f3725ef1ffa892116fbda4d037e71d745&=&format=webp&quality=lossless&width=704&height=493',
-  },
-  {
-    name: '內飾裝潢',
-    role: 'Interior Decor',
-    img: 'https://i.ytimg.com/vi/3E2cRuRTRBQ/maxresdefault.jpg',
-  },
-  {
-    name: '臉譜',
-    role: 'Face Paint',
-    img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1400500404856422503/Screenshot_2025-07-31_232206.png?ex=6896c064&is=68956ee4&hm=63370aa4037530e0b1a883c3864a2dc429348e28138f9ee28b029dd82b5096d3&',
-  },
-  {
-    name: '活動',
-    role: 'Events',
-    img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1354467253499858974/image.png?ex=6896b72e&is=689565ae&hm=4e4245f5168d078c117cba1786a46e8c247484dc8e66e1bf121e18cd58ceeca2&',
-  },
-]
+  const teamMembers = [
+    {
+      name: '主題娃娃',
+      role: 'Theme Doll',
+      img: 'https://cdn.discordapp.com/attachments/1337350049109118986/1402392302424428695/wan.png?ex=6896621c&is=6895109c&hm=9e5ca731a64f6096c9d28e9eb50087a0ca58ceb2de612b6cf9cf3c48bf012ea9&',
+      bgColor: '#3a86ff',
+    },
+    {
+      name: '地圖畫',
+      role: 'Map Art',
+      img: 'https://media.discordapp.net/attachments/891824277882556427/1348307718682710097/X90fuEcTpO05AAAAAElFTkSuQmCC.png?ex=6896b82a&is=689566aa&hm=4e726f0daf3f8eb2b849015129a32c3f3725ef1ffa892116fbda4d037e71d745&=&format=webp&quality=lossless&width=704&height=493',
+      bgColor: '#ff006e',
+    },
+    {
+      name: '內飾裝潢',
+      role: 'Interior Decor',
+      img: 'https://i.ytimg.com/vi/3E2cRuRTRBQ/maxresdefault.jpg',
+      bgColor: '#fb5607',
+    },
+    {
+      name: '臉譜',
+      role: 'Face Paint',
+      img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1400500404856422503/Screenshot_2025-07-31_232206.png?ex=6896c064&is=68956ee4&hm=63370aa4037530e0b1a883c3864a2dc429348e28138f9ee28b029dd82b5096d3&',
+      bgColor: '#ffbe0b',
+    },
+    {
+      name: '活動',
+      role: 'Events',
+      img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1354467253499858974/image.png?ex=6896b72e&is=689565ae&hm=4e4245f5168d078c117cba1786a46e8c247484dc8e66e1bf121e18cd58ceeca2&',
+      bgColor: '#8338ec',
+    },
+  ]
 
 function TeamCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -84,6 +89,25 @@ function TeamCarousel() {
       document.removeEventListener('touchend', handleTouchEnd)
     }
   }, [currentIndex, updateCarousel])
+
+  useEffect(() => {
+    const nextBg = teamMembers[displayIndex].bgColor || '#000000'
+    const bg1 = document.querySelector('.bg-1')
+    const bg2 = document.querySelector('.bg-2')
+
+    if (bg1 && bg2) {
+      bg2.style.background = `radial-gradient(ellipse at top, ${nextBg}, #000)`
+      bg2.style.opacity = '1'
+
+      setTimeout(() => {
+        bg1.style.opacity = '0'
+        bg1.classList.remove('bg-1')
+        bg1.classList.add('bg-2')
+        bg2.classList.remove('bg-2')
+        bg2.classList.add('bg-1')
+      }, 1000)
+    }
+  }, [displayIndex])
 
   return (
     <div>
