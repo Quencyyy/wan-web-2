@@ -201,34 +201,26 @@ transform: scale(1.2);
 }
 
 .nav-arrow {
-position: fixed;
-top: 50%;
-transform: translateY(-50%);
-background: rgba(255, 255, 255, 0.25);
-backdrop-filter: blur(8px);
--webkit-backdrop-filter: blur(8px);
-box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-color: white;
-width: 40px;
-height: 40px;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-cursor: pointer;
-z-index: 20;
-transition: all 0.3s ease;
-font-size: 1.5rem;
-border: 1px solid rgba(255, 255, 255, 0.3);
-outline: none;
-padding-bottom: 4px;
-opacity: 0;
-pointer-events: none;
-}
-
-.carousel-container:hover .nav-arrow {
-opacity: 1;
-pointer-events: auto;
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  font-size: 1.5rem;
+  outline: none;
+  padding-bottom: 4px;
+  opacity: 0;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: transparent;
 }
 
 .nav-arrow:hover {
