@@ -8,45 +8,18 @@ export function startCometTransition(target) {
   document.body.appendChild(canvas)
 
   const ctx = canvas.getContext('2d')
-  const count = Math.ceil((canvas.height + canvas.width) / 80)
+  const radius = 100
+  const count = Math.ceil((canvas.height + canvas.width) / radius) + 2
+  const spacing = count > 1 ? (canvas.height + 200) / (count - 1) : 0
   const now = performance.now()
   const comets = Array.from({ length: count }, (_, i) => {
     const startDelay = i * 150 + Math.random() * 200
     const duration = 1000 + Math.random() * 500
 
-    // Pick a random diagonal direction
-    const dir = Math.floor(Math.random() * 4)
-    let startX
-    let startY
-    let endX
-    let endY
-
-    switch (dir) {
-      case 0: // top-right to bottom-left
-        startX = canvas.width + 100
-        startY = -100 + Math.random() * (canvas.height + 200)
-        endX = -100
-        endY = startY + (canvas.height + 200)
-        break
-      case 1: // top-left to bottom-right
-        startX = -100
-        startY = -100 + Math.random() * (canvas.height + 200)
-        endX = canvas.width + 100
-        endY = startY + (canvas.height + 200)
-        break
-      case 2: // bottom-right to top-left
-        startX = canvas.width + 100
-        startY = canvas.height + 100 - Math.random() * (canvas.height + 200)
-        endX = -100
-        endY = startY - (canvas.height + 200)
-        break
-      default: // bottom-left to top-right
-        startX = -100
-        startY = canvas.height + 100 - Math.random() * (canvas.height + 200)
-        endX = canvas.width + 100
-        endY = startY - (canvas.height + 200)
-        break
-    }
+    const startX = canvas.width + 100
+    const startY = -100 + i * spacing
+    const endX = -100
+    const endY = startY + (canvas.height + 200)
 
     return {
       start: now + startDelay,
@@ -79,7 +52,7 @@ export function startCometTransition(target) {
 
       ctx.fillStyle = 'black'
       ctx.beginPath()
-      ctx.arc(c.x, c.y, 80, 0, Math.PI * 2)
+      ctx.arc(c.x, c.y, radius, 0, Math.PI * 2)
       ctx.fill()
 
       ctx.save()
@@ -87,7 +60,7 @@ export function startCometTransition(target) {
       ctx.shadowColor = 'white'
       ctx.shadowBlur = 20
       ctx.beginPath()
-      ctx.arc(c.x, c.y, 10, 0, Math.PI * 2)
+      ctx.arc(c.x, c.y, radius / 8, 0, Math.PI * 2)
       ctx.fill()
       ctx.restore()
     })
