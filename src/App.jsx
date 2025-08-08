@@ -1,9 +1,9 @@
-import Gallery from './Gallery'
+import TeamCarousel from './TeamCarousel'
 
 function App() {
   return (
     <div id="app">
-      <Gallery />
+      <TeamCarousel />
     </div>
   )
 }
