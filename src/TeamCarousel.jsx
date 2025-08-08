@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import './TeamCarousel.css'
+import { startCometTransition } from './cometTransition'
 
   const teamMembers = [
     {
@@ -161,9 +162,13 @@ function TeamCarousel() {
 
       <div className="info-button">
         <a
-          href="#"
+          href="/gallery"
           className="neon-button"
           style={{ '--btn-color': teamMembers[displayIndex].bgColor }}
+          onClick={(e) => {
+            e.preventDefault()
+            startCometTransition('/gallery')
+          }}
         >
           <span></span>
           <span></span>
