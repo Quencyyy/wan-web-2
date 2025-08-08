@@ -52,6 +52,7 @@ margin-top: 40px;
 }
 
 .carousel-track {
+padding-top: 80px;
 width: 100%;
 height: 100%;
 display: flex;
@@ -136,9 +137,12 @@ pointer-events: none;
 }
 
 .member-info {
-text-align: center;
-margin-top: 40px;
-transition: all 0.5s ease-out;
+  position: absolute;
+  top: 10px; /* 頂端距離 */
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  transition: all 0.5s ease-out;
 }
 
 .member-name {

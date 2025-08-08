@@ -18,13 +18,13 @@ import './TeamCarousel.css'
       name: '內飾裝潢',
       role: 'Interior Decor',
       img: 'https://i.ytimg.com/vi/3E2cRuRTRBQ/maxresdefault.jpg',
-      bgColor: '#7a1e1eff',
+      bgColor: '#bd430bff',
     },
     {
       name: '臉譜',
       role: 'Face Paint',
       img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1400500404856422503/Screenshot_2025-07-31_232206.png?ex=6896c064&is=68956ee4&hm=63370aa4037530e0b1a883c3864a2dc429348e28138f9ee28b029dd82b5096d3&',
-      bgColor: '#3f2323ff',
+      bgColor: '#9c3f3fff',
     },
     {
       name: '活動',
@@ -123,6 +123,11 @@ function TeamCarousel() {
 
   return (
     <div>
+      <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
+        <h2 className="member-name">{teamMembers[displayIndex].name}</h2>
+        <p className="member-role">{teamMembers[displayIndex].role}</p>
+      </div>
+      
       <div className="carousel-container">
         <button className="nav-arrow left" onClick={() => updateCarousel(currentIndex - 1)}>
           ‹
@@ -166,11 +171,6 @@ function TeamCarousel() {
           <span></span>
           Click For More
         </a>
-      </div>
-
-      <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
-        <h2 className="member-name">{teamMembers[displayIndex].name}</h2>
-        <p className="member-role">{teamMembers[displayIndex].role}</p>
       </div>
 
       <div className="dots">
