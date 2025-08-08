@@ -3,34 +3,29 @@ import './TeamCarousel.css'
 
 const teamMembers = [
   {
-    name: 'Emily Kim',
-    role: 'Founder',
-    img: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: '主題娃娃',
+    role: 'Theme Doll',
+    img: 'https://cdn.discordapp.com/attachments/1337350049109118986/1402392302424428695/wan.png?ex=6896621c&is=6895109c&hm=9e5ca731a64f6096c9d28e9eb50087a0ca58ceb2de612b6cf9cf3c48bf012ea9&',
   },
   {
-    name: 'Michael Steward',
-    role: 'Creative Director',
-    img: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=3870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: '地圖畫',
+    role: 'Map Art',
+    img: 'https://media.discordapp.net/attachments/891824277882556427/1348307718682710097/X90fuEcTpO05AAAAAElFTkSuQmCC.png?ex=6896b82a&is=689566aa&hm=4e726f0daf3f8eb2b849015129a32c3f3725ef1ffa892116fbda4d037e71d745&=&format=webp&quality=lossless&width=704&height=493',
   },
   {
-    name: 'Emma Rodriguez',
-    role: 'Lead Developer',
-    img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cHJvZmVzc2lvbmFsJTIwcGVvcGxlfGVufDB8fDB8fHww',
+    name: '內飾裝潢',
+    role: 'Interior Decor',
+    img: 'https://i.ytimg.com/vi/3E2cRuRTRBQ/maxresdefault.jpg',
   },
   {
-    name: 'Julia Gimmel',
-    role: 'UX Designer',
-    img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cHJvZmVzc2lvbmFsJTIwcGVvcGxlfGVufDB8fDB8fHww',
+    name: '臉譜',
+    role: 'Face Paint',
+    img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1400500404856422503/Screenshot_2025-07-31_232206.png?ex=6896c064&is=68956ee4&hm=63370aa4037530e0b1a883c3864a2dc429348e28138f9ee28b029dd82b5096d3&',
   },
   {
-    name: 'Lisa Anderson',
-    role: 'Marketing Manager',
-    img: 'https://images.unsplash.com/photo-1655249481446-25d575f1c054?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjh8fHByb2Zlc3Npb25hbCUyMHBlb3BsZXxlbnwwfHwwfHx8MA%3D%3D',
-  },
-  {
-    name: 'James Wilson',
-    role: 'Product Manager',
-    img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: '活動',
+    role: 'Events',
+    img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1354467253499858974/image.png?ex=6896b72e&is=689565ae&hm=4e4245f5168d078c117cba1786a46e8c247484dc8e66e1bf121e18cd58ceeca2&',
   },
 ]
 
@@ -92,7 +87,6 @@ function TeamCarousel() {
 
   return (
     <div>
-      <h1 className="about-title">OUR TEAM</h1>
       <div className="carousel-container">
         <button className="nav-arrow left" onClick={() => updateCarousel(currentIndex - 1)}>
           ‹
