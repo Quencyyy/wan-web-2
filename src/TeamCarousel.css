@@ -138,7 +138,7 @@ pointer-events: none;
 
 .member-info {
   position: absolute;
-  top: 10px; /* 頂端距離 */
+  top: -10%; /* 頂端距離 */
   width: 100%;
   text-align: center;
   z-index: 10;
@@ -309,13 +309,13 @@ margin-top: 60px;
 width: 12px;
 height: 12px;
 border-radius: 50%;
-background: rgba(8, 42, 123, 0.2);
+background: rgba(255, 255, 255, 0.2); /* 預設白色淡色 */
 cursor: pointer;
 transition: all 0.3s ease;
 }
 
 .dot.active {
-background: rgb(8, 42, 123);
+background: rgb(255, 255, 255);
 transform: scale(1.2);
 }
 
