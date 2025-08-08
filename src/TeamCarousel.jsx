@@ -6,31 +6,31 @@ import './TeamCarousel.css'
       name: '主題娃娃',
       role: 'Theme Doll',
       img: 'https://cdn.discordapp.com/attachments/1337350049109118986/1402392302424428695/wan.png?ex=6896621c&is=6895109c&hm=9e5ca731a64f6096c9d28e9eb50087a0ca58ceb2de612b6cf9cf3c48bf012ea9&',
-      bgColor: '#3a86ff',
+      bgColor: '#22529eff',
     },
     {
       name: '地圖畫',
       role: 'Map Art',
       img: 'https://media.discordapp.net/attachments/891824277882556427/1348307718682710097/X90fuEcTpO05AAAAAElFTkSuQmCC.png?ex=6896b82a&is=689566aa&hm=4e726f0daf3f8eb2b849015129a32c3f3725ef1ffa892116fbda4d037e71d745&=&format=webp&quality=lossless&width=704&height=493',
-      bgColor: '#ff006e',
+      bgColor: '#cab29dff',
     },
     {
       name: '內飾裝潢',
       role: 'Interior Decor',
       img: 'https://i.ytimg.com/vi/3E2cRuRTRBQ/maxresdefault.jpg',
-      bgColor: '#fb5607',
+      bgColor: '#7a1e1eff',
     },
     {
       name: '臉譜',
       role: 'Face Paint',
       img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1400500404856422503/Screenshot_2025-07-31_232206.png?ex=6896c064&is=68956ee4&hm=63370aa4037530e0b1a883c3864a2dc429348e28138f9ee28b029dd82b5096d3&',
-      bgColor: '#ffbe0b',
+      bgColor: '#3f2323ff',
     },
     {
       name: '活動',
       role: 'Events',
       img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1354467253499858974/image.png?ex=6896b72e&is=689565ae&hm=4e4245f5168d078c117cba1786a46e8c247484dc8e66e1bf121e18cd58ceeca2&',
-      bgColor: '#8338ec',
+      bgColor: '#b47fc2ff',
     },
   ]
 
@@ -91,23 +91,35 @@ function TeamCarousel() {
   }, [currentIndex, updateCarousel])
 
   useEffect(() => {
-    const nextBg = teamMembers[displayIndex].bgColor || '#000000'
-    const bg1 = document.querySelector('.bg-1')
-    const bg2 = document.querySelector('.bg-2')
+  const nextColor = teamMembers[displayIndex].bgColor || '#000000'
+  const base = document.querySelector('.bg-base')
+  const next = document.querySelector('.bg-next')
 
-    if (bg1 && bg2) {
-      bg2.style.background = `radial-gradient(ellipse at top, ${nextBg}, #000)`
-      bg2.style.opacity = '1'
+  if (!base || !next) return
 
-      setTimeout(() => {
-        bg1.style.opacity = '0'
-        bg1.classList.remove('bg-1')
-        bg1.classList.add('bg-2')
-        bg2.classList.remove('bg-2')
-        bg2.classList.add('bg-1')
-      }, 1000)
-    }
+  // 清除之前沒完成的動畫
+  if (next._fadeTimeout) {
+    clearTimeout(next._fadeTimeout)
+    next.style.opacity = '0'
+  }
+
+  // 套用新背景並淡入
+  next.style.background = `radial-gradient(ellipse at top, ${nextColor}, #000)`
+  next.style.opacity = '1'
+
+  // 等待淡入結束後，再蓋到 base
+  const fadeTimeout = setTimeout(() => {
+    base.style.background = next.style.background
+    next.style.opacity = '0'
+    next._fadeTimeout = null
+  }, 1000)
+
+  // 用 DOM 屬性記住這次 timeout（避免被 override）
+  next._fadeTimeout = fadeTimeout
+
+  return () => clearTimeout(fadeTimeout)
   }, [displayIndex])
+
 
   return (
     <div>

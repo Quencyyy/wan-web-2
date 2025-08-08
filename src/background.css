@@ -1,4 +1,4 @@
-html,body{height:100%;overflow:hidden;background-image:radial-gradient(ellipse at top,#080e21 0%,#1b2735 95%);}
+html,body{height:100%;overflow:hidden;background-image:none;}
 .star{position:fixed;top:0;left:0;width:1px;height:1px;pointer-events:none;z-index:0;background:transparent;box-shadow:1115px 198px #fff,1101px 166px #fff,37px 775px #fff,639px 365px #fff,853px 438px #fff,161px 104px #fff,1369px 256px #fff,123px 313px #fff,1379px 630px #fff,1384px 105px #fff,678px 980px #fff,1004px 638px #fff,1273px 860px #fff,1422px 658px #fff,1014px 290px #fff,1025px 45px #fff,810px 607px #fff,213px 131px #fff,1486px 607px #fff,1495px 741px #fff,534px 211px #fff,575px 899px #fff,1390px 307px #fff,468px 571px #fff,1185px 321px #fff,997px 965px #fff,717px 417px #fff,909px 555px #fff,1654px 87px #fff,1013px 726px #fff,1487px 117px #fff,1569px 897px #fff,1122px 625px #fff,177px 10px #fff,553px 591px #fff,582px 685px #fff,633px 96px #fff,1571px 908px #fff,1814px 763px #fff,842px 8px #fff,1662px 797px #fff,1266px 842px #fff,124px 69px #fff,201px 723px #fff,31px 983px #fff,370px 866px #fff,614px 708px #fff,658px 377px #fff,1415px 443px #fff,1506px 375px #fff,698px 156px #fff,716px 642px #fff,1395px 678px #fff,33px 796px #fff,474px 865px #fff,1585px 123px #fff,8px 192px #fff,1516px 940px #fff,1084px 213px #fff,1205px 700px #fff,484px 843px #fff,489px 539px #fff,673px 815px #fff,1104px 178px #fff,1679px 338px #fff,647px 479px #fff,1831px 787px #fff,1268px 187px #fff,1844px 534px #fff,1015px 746px #fff,84px 623px #fff,1173px 786px #fff,1811px 310px #fff,1421px 789px #fff,1737px 782px #fff,1435px 542px #fff,1597px 798px #fff,696px 150px #fff,1271px 610px #fff,1317px 560px #fff,426px 587px #fff,246px 158px #fff,1548px 765px #fff,1212px 771px #fff,1620px 752px #fff,426px 774px #fff,1701px 722px #fff,213px 790px #fff,126px 966px #fff,1101px 782px #fff,800px 645px #fff,1133px 582px #fff,1180px 13px #fff,811px 798px #fff,1634px 995px #fff,670px 380px #fff,760px 414px #fff,23px 71px #fff,1412px 736px #fff,1207px 654px #fff,434px 782px #fff,1570px 987px #fff,1501px 743px #fff,1660px 473px #fff,369px 753px #fff,483px 176px #fff,1365px 752px #fff,1778px 355px #fff,1532px 311px #fff,1772px 769px #fff,351px 681px #fff,1024px 703px #fff,195px 605px #fff,290px 195px #fff,793px 231px #fff,659px 352px #fff,846px 661px #fff,900px 500px #fff,1625px 250px #fff,195px 652px #fff,811px 464px #fff,1038px 994px #fff,1202px 676px #fff,665px 506px #fff,711px 743px #fff,807px 954px #fff,889px 524px #fff,1603px 27px #fff,868px 981px #fff,1177px 97px #fff,1828px 59px #fff,1387px 711px #fff,765px 352px #fff,1483px 282px #fff,1444px 329px #fff,804px 315px #fff,972px 233px #fff,1362px 434px #fff,1429px 622px #fff,1253px 105px #fff,97px 640px #fff,112px 745px #fff,1436px 369px #fff,1909px 936px #fff,1580px 167px #fff,1012px 957px #fff,89px 69px #fff,995px 813px #fff,184px 42px #fff,95px 693px #fff,1533px 530px #fff,1652px 869px #fff,1918px 326px #fff,192px 512px #fff,645px 693px #fff,863px 703px #fff,1307px 88px #fff,683px 992px #fff,798px 941px #fff,672px 739px #fff,1099px 870px #fff,1631px 255px #fff,1620px 460px #fff,1531px 125px #fff,800px 465px #fff,410px 245px #fff,1614px 569px #fff,364px 328px #fff,215px 956px #fff,189px 213px #fff,1522px 23px #fff,448px 881px #fff,113px 326px #fff,1913px 789px #fff,1831px 545px #fff,998px 188px #fff,1862px 376px #fff,56px 434px #fff,255px 425px #fff,498px 610px #fff,1425px 528px #fff,215px 216px #fff,478px 512px #fff,1468px 496px #fff,1770px 731px #fff,1455px 145px #fff,400px 676px #fff,1234px 5px #fff,1516px 931px #fff,1902px 343px #fff,1347px 981px #fff,511px 824px #fff,1117px 973px #fff,1702px 406px #fff,1583px 264px #fff,334px 825px #fff,1006px 62px #fff,797px 38px #fff,1828px 299px #fff,624px 234px #fff,777px 640px #fff,512px 27px #fff,561px 232px #fff,1730px 195px #fff,238px 951px #fff,1324px 69px #fff,1714px 471px #fff,92px 980px #fff,617px 196px #fff,1231px 50px #fff,1820px 236px #fff,579px 263px #fff,130px 386px #fff,1888px 609px #fff,684px 294px #fff,912px 823px #fff,474px 619px #fff,1805px 110px #fff,1151px 740px #fff,777px 295px #fff,1282px 564px #fff,1765px 13px #fff,1431px 57px #fff,1904px 958px #fff,1413px 855px #fff,1618px 889px #fff,129px 747px #fff,1444px 720px #fff,1502px 106px #fff,1735px 497px #fff,1623px 900px #fff,643px 308px #fff,440px 238px #fff,375px 671px #fff,202px 875px #fff,529px 979px #fff,654px 435px #fff,792px 185px #fff,277px 214px #fff,96px 370px #fff,1499px 793px #fff,1023px 809px #fff,1853px 573px #fff,1517px 700px #fff,284px 21px #fff,321px 764px #fff,801px 276px #fff,345px 501px #fff,1322px 722px #fff,1491px 278px #fff,938px 109px #fff,1265px 187px #fff,495px 309px #fff,1457px 994px #fff,1041px 180px #fff,1475px 313px #fff,576px 131px #fff,741px 549px #fff,1350px 659px #fff,1524px 935px #fff,944px 563px #fff,336px 356px #fff,1092px 846px #fff,800px 186px #fff,409px 802px #fff,47px 304px #fff,996px 166px #fff,142px 563px #fff,331px 449px #fff,1741px 701px #fff,886px 45px #fff,1608px 93px #fff,1117px 776px #fff,438px 191px #fff,149px 52px #fff,572px 811px #fff,1281px 262px #fff,339px 772px #fff,1686px 949px #fff,1648px 589px #fff,70px 769px #fff,1658px 553px #fff,987px 128px #fff,258px 225px #fff,60px 972px #fff,912px 99px #fff,492px 940px #fff,892px 523px #fff,127px 714px #fff,1108px 920px #fff,1570px 893px #fff,1381px 827px #fff,1362px 918px #fff,1263px 370px #fff,624px 116px #fff,244px 508px #fff,636px 14px #fff,210px 762px #fff,652px 556px #fff,28px 235px #fff;}
 .meteor-1{position:absolute;top:279px;left:33%;width:300px;height:1px;pointer-events:none;z-index:0;transform:rotate(-45deg);background-image:linear-gradient(to right,#fff,rgba(255,255,255,0));animation:meteor 8.22694963745452s linear infinite;}
 .meteor-1::before{content:"";position:absolute;width:4px;height:5px;border-radius:50%;margin-top:-2px;background:rgba(255,255,255,.7);box-shadow:0 0 15px 3px #fff;}
@@ -32,22 +32,17 @@ html,body{height:100%;overflow:hidden;background-image:radial-gradient(ellipse a
 .meteor-15::before{content:"";position:absolute;width:4px;height:5px;border-radius:50%;margin-top:-2px;background:rgba(255,255,255,.7);box-shadow:0 0 15px 3px #fff;}
 @keyframes meteor{0%{opacity:1;margin-top:-300px;margin-right:-300px;}12%{opacity:0;}15%{margin-top:300px;margin-left:-600px;opacity:0;}100%{opacity:0;}}
 
-.bg-overlay {
+.bg-base,
+.bg-next {
   position: fixed;
   inset: 0;
   z-index: -1;
+  background: #000;
+  pointer-events: none;
+}
+
+.bg-next {
   opacity: 0;
   transition: opacity 1s ease;
-  background: radial-gradient(ellipse at top, #000, #111);
-}
-
-.bg-overlay.bg-1 {
-  z-index: -2;
-  opacity: 1;
-}
-
-.bg-overlay.bg-2 {
-  z-index: -1;
-  opacity: 0;
 }
 

@@ -7,8 +7,8 @@ function App() {
   ))
   return (
     <>
-      <div className="bg-overlay bg-1" />
-      <div className="bg-overlay bg-2" />
+      <div className="bg-base" />
+      <div className="bg-next" />
       <div className="star" />
       {meteors}
       <div id="app">
