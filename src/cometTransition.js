@@ -9,17 +9,17 @@ export function startCometTransition(target) {
 
   const ctx = canvas.getContext('2d')
   const radius = 100
-  const count = Math.ceil((canvas.height + canvas.width) / radius) + 2
-  const spacing = count > 1 ? (canvas.height + 200) / (count - 1) : 0
+  const count = (Math.ceil((canvas.height + canvas.width) / radius) + 2) * 3
+  const spacing = count > 1 ? canvas.width / (count - 1) : 0
   const now = performance.now()
   const comets = Array.from({ length: count }, (_, i) => {
     const startDelay = i * 150 + Math.random() * 200
     const duration = 1000 + Math.random() * 500
 
-    const startX = canvas.width + 100
-    const startY = -100 + i * spacing
-    const endX = -100
-    const endY = startY + (canvas.height + 200)
+    const startX = i * spacing
+    const startY = -100
+    const endX = startX - (canvas.height + 200)
+    const endY = canvas.height + 100
 
     return {
       start: now + startDelay,
@@ -76,9 +76,13 @@ export function startCometTransition(target) {
       ctx.fillStyle = `rgba(0,0,0,0.05)`
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       if (alpha < 1) requestAnimationFrame(step)
-      else setTimeout(() => {
-        window.location.href = target
-      }, 200)
+      else {
+        ctx.fillStyle = 'black'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        setTimeout(() => {
+          window.location.href = target
+        }, 200)
+      }
     }
     requestAnimationFrame(step)
   }
