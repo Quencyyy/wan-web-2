@@ -8,15 +8,18 @@ export function startCometTransition(target) {
   document.body.appendChild(canvas)
 
   const ctx = canvas.getContext('2d')
-  const count = 8
+  const count = Math.ceil((canvas.height + 200) / 80)
+  const spacing = (canvas.height + 200) / (count - 1)
   const now = performance.now()
   const comets = Array.from({ length: count }, (_, i) => {
     const startDelay = i * 150 + Math.random() * 200
     const duration = 1000 + Math.random() * 500
+    const startY = -100 + i * spacing
     return {
       start: now + startDelay,
       duration,
-      startY: Math.random() * canvas.height * 0.5,
+      startY,
+      endY: startY + canvas.height + 200,
       done: false,
       x: 0,
       y: 0,
@@ -36,9 +39,8 @@ export function startCometTransition(target) {
         return
       }
       active = true
-      const endY = canvas.height + 100
       c.x = canvas.width + 100 - (canvas.width + 200) * progress
-      c.y = c.startY + (endY - c.startY) * progress
+      c.y = c.startY + (c.endY - c.startY) * progress
 
       ctx.fillStyle = 'black'
       ctx.beginPath()
