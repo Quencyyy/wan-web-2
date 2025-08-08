@@ -148,10 +148,24 @@ function TeamCarousel() {
               </div>
             )
           })}
-        </div>
-        <button className="nav-arrow right" onClick={() => updateCarousel(currentIndex + 1)}>
-          ›
-        </button>
+      </div>
+      <button className="nav-arrow right" onClick={() => updateCarousel(currentIndex + 1)}>
+        ›
+      </button>
+    </div>
+
+      <div className="info-button">
+        <a
+          href="#"
+          className="neon-button"
+          style={{ '--btn-color': teamMembers[displayIndex].bgColor }}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          Click For More
+        </a>
       </div>
 
       <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
