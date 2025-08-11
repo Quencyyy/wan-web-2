@@ -1,12 +1,12 @@
-import DetailLayout from './DetailLayout'
+import JumpPage from './JumpPage'
+import testImg from './assets/image/test-page.webp'
 
 export default function MapPage() {
-  return (
-    <DetailLayout>
-      <div style={{ color: '#fff', textAlign: 'center' }}>
-        <h1>地圖畫（Map Art）</h1>
-        <p>內容建置中…（之後可替換為你的 Map Art 頁面）</p>
-      </div>
-    </DetailLayout>
-  )
+  const brand = '#0b5d9d'
+  const items = [
+    { img: testImg, title: '地圖一', text: '內容1' },
+    { img: testImg, title: '地圖二', text: '內容2' },
+    { img: testImg, title: '地圖三', text: '內容3' },
+  ]
+  return <JumpPage items={items} brand={brand} />
 }

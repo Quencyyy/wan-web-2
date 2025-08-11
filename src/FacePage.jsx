@@ -1,12 +1,12 @@
-import DetailLayout from './DetailLayout'
+import JumpPage from './JumpPage'
+import testImg from './assets/image/test-page.webp'
 
 export default function FacePage() {
-  return (
-    <DetailLayout>
-      <div style={{ color: '#fff', textAlign: 'center' }}>
-        <h1>臉譜（Face Paint）</h1>
-        <p>內容建置中…（之後可替換為你的 Face Paint 頁面）</p>
-      </div>
-    </DetailLayout>
-  )
+  const brand = '#9d0b5d'
+  const items = [
+    { img: testImg, title: '臉譜一', text: '內容1' },
+    { img: testImg, title: '臉譜二', text: '內容2' },
+    { img: testImg, title: '臉譜三', text: '內容3' },
+  ]
+  return <JumpPage items={items} brand={brand} />
 }
