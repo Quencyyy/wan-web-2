@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './TeamCarousel.css'
 
 import themeDollCover     from './assets/cover/theme-doll.webp'
@@ -60,6 +60,7 @@ function TeamCarousel() {
   const [displayIndex, setDisplayIndex] = useState(readSaved)
   const [isAnimating, setIsAnimating] = useState(false)
   const [infoVisible, setInfoVisible] = useState(true)
+  const navigate = useNavigate()
 
   // 索引改變就寫回 localStorage
   useEffect(() => {
@@ -140,6 +141,19 @@ function TeamCarousel() {
   return () => clearTimeout(fadeTimeout)
   }, [displayIndex])
 
+  const handleLinkClick = (e) => {
+    localStorage.setItem(STORAGE_KEY, String(displayIndex))
+    const member = teamMembers[displayIndex]
+    if (member.link === '/theme.html') {
+      e.preventDefault()
+      document.getElementById('app')?.classList.add('tc-fade')
+      document
+        .querySelector('.carousel-track .card.center')
+        ?.classList.add('tc-zoom')
+      setTimeout(() => navigate(member.link), 800)
+    }
+  }
+
   return (
     <div>
       <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
@@ -181,7 +195,7 @@ function TeamCarousel() {
       <div className="info-button">
         <Link
           to={teamMembers[displayIndex].link}
-          onClick={() => localStorage.setItem(STORAGE_KEY, String(displayIndex))}
+          onClick={handleLinkClick}
           className="neon-button"
           style={{ '--btn-color': teamMembers[displayIndex].bgColor }}
         >

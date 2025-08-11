@@ -214,6 +214,28 @@ right: -120px;
   -webkit-box-reflect: below 1px linear-gradient(transparent, #0005);
 }
 
+/* === Homepage transition for Theme Doll === */
+@keyframes tc-zoom {
+  to {
+    transform: scale(5);
+  }
+}
+
+.card.center.tc-zoom {
+  animation: tc-zoom 0.8s forwards;
+}
+
+@keyframes tc-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+#app.tc-fade {
+  animation: tc-fade 0.8s forwards;
+}
+}
+
 .neon-button span {
   position: absolute;
   display: block;
@@ -430,3 +452,21 @@ right: -70px;
     0 0 50px var(--btn-color),
     0 0 200px var(--btn-color) !important;
   -webkit-box-reflect: below 1px linear-gradient(transparent, #0005);
+}
+
+/* === Homepage transition for Theme Doll === */
+@keyframes tc-zoom {
+  to { transform: scale(5); }
+}
+
+.card.center.tc-zoom {
+  animation: tc-zoom 0.8s forwards;
+}
+
+@keyframes tc-fade {
+  to { opacity: 0; }
+}
+
+#app.tc-fade {
+  animation: tc-fade 0.8s forwards;
+}
