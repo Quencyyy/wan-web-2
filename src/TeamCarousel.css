@@ -214,7 +214,7 @@ right: -120px;
   -webkit-box-reflect: below 1px linear-gradient(transparent, #0005);
 }
 
-/* === Homepage transition for Theme Doll === */
+/* === Homepage transition effect for themes === */
 @keyframes tc-zoom {
   to {
     transform: scale(5);
@@ -454,7 +454,7 @@ right: -70px;
   -webkit-box-reflect: below 1px linear-gradient(transparent, #0005);
 }
 
-/* === Homepage transition for Theme Doll === */
+/* === Homepage transition effect for themes === */
 @keyframes tc-zoom {
   to { transform: scale(5); }
 }
