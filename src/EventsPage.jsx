@@ -1,12 +1,12 @@
-import DetailLayout from './DetailLayout'
+import JumpPage from './JumpPage'
+import testImg from './assets/image/test-page.webp'
 
 export default function EventsPage() {
-  return (
-    <DetailLayout>
-      <div style={{ color: '#fff', textAlign: 'center' }}>
-        <h1>活動（Events）</h1>
-        <p>內容建置中…（之後可替換為你的 Events 頁面）</p>
-      </div>
-    </DetailLayout>
-  )
+  const brand = '#5d9d0b'
+  const items = [
+    { img: testImg, title: '活動一', text: '內容1' },
+    { img: testImg, title: '活動二', text: '內容2' },
+    { img: testImg, title: '活動三', text: '內容3' },
+  ]
+  return <JumpPage items={items} brand={brand} />
 }
