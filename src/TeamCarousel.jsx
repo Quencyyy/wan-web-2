@@ -5,7 +5,7 @@ import './TeamCarousel.css'
 import themeDollCover from './assets/cover/Theme Doll.webp'
 import mapArtCover from './assets/cover/Map Art.webp'
 import interiorDecorCover from './assets/cover/Interior Decor.webp'
-import facePaintCover from './assets/cover/Face Paint.png'
+import facePaintCover from './assets/cover/Face Paint.webp'
 import eventsCover from './assets/cover/Events.webp'
 
 const teamMembers = [
