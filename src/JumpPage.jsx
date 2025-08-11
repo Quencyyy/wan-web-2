@@ -95,33 +95,34 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
               loading="eager"
             />
           </div>
-          <figcaption>
-            <h2 className="ip-title">{current.title}</h2>
-            <p className="ip-text">{current.text}</p>
-          </figcaption>
+
+          <div className="ip-thumbs" role="tablist" aria-label="page slides">
+            {current.slides.map((s, i) => (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={i === slideIndex}
+                className={`ip-thumb${i === slideIndex ? ' active' : ''}`}
+                onClick={() => setSlideIndex(i)}
+                title={`${current.title} - ${i + 1}`}
+                aria-label={`choose slide ${i + 1}`}
+              >
+                <span
+                  className="ip-thumb-img"
+                  style={{
+                    backgroundImage: s.color ? 'none' : `url(${s.thumb || s.img})`,
+                    backgroundColor: s.color || 'transparent',
+                  }}
+                />
+              </button>
+            ))}
+          </div>
         </figure>
 
-        <div className="ip-thumbs" role="tablist" aria-label="page slides">
-          {current.slides.map((s, i) => (
-            <button
-              key={i}
-              type="button"
-              role="tab"
-              aria-selected={i === slideIndex}
-              className={`ip-thumb${i === slideIndex ? ' active' : ''}`}
-              onClick={() => setSlideIndex(i)}
-              title={`${current.title} - ${i + 1}`}
-              aria-label={`choose slide ${i + 1}`}
-            >
-              <span
-                className="ip-thumb-img"
-                style={{
-                  backgroundImage: s.color ? 'none' : `url(${s.thumb || s.img})`,
-                  backgroundColor: s.color || 'transparent',
-                }}
-              />
-            </button>
-          ))}
+        <div>
+          <h2 className="ip-title">{current.title}</h2>
+          <p className="ip-text">{current.text}</p>
         </div>
 
         <div className="ip-pager">
