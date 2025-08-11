@@ -309,13 +309,13 @@ margin-top: 60px;
 width: 12px;
 height: 12px;
 border-radius: 50%;
-background: rgba(8, 42, 123, 0.2);
+background: rgba(255, 255, 255, 0.2);
 cursor: pointer;
 transition: all 0.3s ease;
 }
 
 .dot.active {
-background: rgb(8, 42, 123);
+background: #fff;
 transform: scale(1.2);
 }
 
