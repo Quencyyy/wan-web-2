@@ -2,7 +2,7 @@ import JumpPage from './JumpPage'
 import testImg from './assets/image/test-page.webp'
 
 export default function MapPage() {
-  const brand = '#0b5d9d'
+  const brand = '#cab29dff'
   const items = [
     { img: testImg, title: '地圖一', text: '內容1' },
     { img: testImg, title: '地圖二', text: '內容2' },

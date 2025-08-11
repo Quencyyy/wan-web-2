@@ -2,7 +2,7 @@ import JumpPage from './JumpPage'
 import testImg from './assets/image/test-page.webp'
 
 export default function EventsPage() {
-  const brand = '#5d9d0b'
+  const brand = '#b47fc2ff'
   const items = [
     { img: testImg, title: '活動一', text: '內容1' },
     { img: testImg, title: '活動二', text: '內容2' },
