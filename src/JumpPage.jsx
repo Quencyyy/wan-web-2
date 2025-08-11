@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import DetailLayout from './DetailLayout'
 import './InteriorPage.css'
 
@@ -7,36 +7,58 @@ const FALLBACK_SVG =
   encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#333"/><stop offset="1" stop-color="#222"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#bbb" font-size="22" font-family="Arial,Helvetica,sans-serif">Image not available</text></svg>`)
 
 export default function JumpPage({ items, brand = '#000000', btnText = 'Back to Home' }) {
-  const [index, setIndex] = useState(0)
+  const pages = useMemo(
+    () =>
+      items.map((it) => ({
+        ...it,
+        slides:
+          it.slides && it.slides.length
+            ? it.slides
+            : [{ img: it.img, thumb: it.thumb, color: it.color }],
+      })),
+    [items],
+  )
+
+  const [pageIndex, setPageIndex] = useState(0)
+  const [slideIndex, setSlideIndex] = useState(0)
   const [loaded, setLoaded] = useState(false)
-  const [src, setSrc] = useState(items[0]?.img)
+  const [src, setSrc] = useState(pages[0]?.slides[0]?.img)
   const wrapRef = useRef(null)
   const touchStartX = useRef(0)
 
-  const go = useCallback(
-    (step) => setIndex((i) => (i + step + items.length) % items.length),
-    [items.length],
+  const prevPage = useCallback(
+    () => setPageIndex((p) => (p - 1 + pages.length) % pages.length),
+    [pages.length],
   )
-  const goTo = (i) => setIndex(i)
+  const nextPage = useCallback(
+    () => setPageIndex((p) => (p + 1) % pages.length),
+    [pages.length],
+  )
+  const goTo = (i) => setPageIndex(i)
+
+  const current = pages[pageIndex]
+  const currentSlide = current.slides[slideIndex]
+
+  useEffect(() => setSlideIndex(0), [pageIndex])
 
   useEffect(() => {
     const next = new Image()
-    next.src = items[(index + 1) % items.length].img
-  }, [index, items])
+    next.src = pages[(pageIndex + 1) % pages.length].slides[0].img
+  }, [pageIndex, pages])
 
   useEffect(() => {
     setLoaded(false)
-    setSrc(items[index].img)
-  }, [index, items])
+    setSrc(currentSlide.img)
+  }, [currentSlide])
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'ArrowLeft') go(-1)
-      if (e.key === 'ArrowRight') go(1)
+      if (e.key === 'ArrowLeft') prevPage()
+      if (e.key === 'ArrowRight') nextPage()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [go])
+  }, [prevPage, nextPage])
 
   useEffect(() => {
     const el = wrapRef.current
@@ -44,7 +66,7 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
     const onStart = (e) => { touchStartX.current = e.changedTouches[0].screenX }
     const onEnd = (e) => {
       const dx = e.changedTouches[0].screenX - touchStartX.current
-      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
+      if (Math.abs(dx) > 50) (dx < 0 ? nextPage() : prevPage())
     }
     el.addEventListener('touchstart', onStart, { passive: true })
     el.addEventListener('touchend', onEnd, { passive: true })
@@ -52,9 +74,7 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
       el.removeEventListener('touchstart', onStart)
       el.removeEventListener('touchend', onEnd)
     }
-  }, [go])
-
-  const item = items[index]
+  }, [prevPage, nextPage])
 
   return (
     <DetailLayout bgColor={brand} btnText={btnText}>
@@ -65,7 +85,7 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
             <img
               className={`ip-img ${loaded ? 'is-loaded' : ''}`}
               src={src}
-              alt={item.title}
+              alt={current.title}
               onLoad={() => setLoaded(true)}
               onError={() => {
                 setSrc(FALLBACK_SVG)
@@ -76,18 +96,43 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
             />
           </div>
           <figcaption>
-            <h2 className="ip-title">{item.title}</h2>
-            <p className="ip-text">{item.text}</p>
+            <h2 className="ip-title">{current.title}</h2>
+            <p className="ip-text">{current.text}</p>
           </figcaption>
         </figure>
 
+        <div className="ip-thumbs" role="tablist" aria-label="page slides">
+          {current.slides.map((s, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === slideIndex}
+              className={`ip-thumb${i === slideIndex ? ' active' : ''}`}
+              onClick={() => setSlideIndex(i)}
+              title={`${current.title} - ${i + 1}`}
+              aria-label={`choose slide ${i + 1}`}
+            >
+              <span
+                className="ip-thumb-img"
+                style={{
+                  backgroundImage: s.color ? 'none' : `url(${s.thumb || s.img})`,
+                  backgroundColor: s.color || 'transparent',
+                }}
+              />
+            </button>
+          ))}
+        </div>
+
         <div className="ip-pager">
-          <button className="ip-btn" onClick={() => go(-1)} aria-label="prev">‹</button>
+          <button className="ip-btn" onClick={prevPage} aria-label="prev">
+            ‹
+          </button>
           <div className="ip-dots">
-            {items.map((_, i) => (
+            {pages.map((_, i) => (
               <div
                 key={i}
-                className={`ip-dot${i === index ? ' active' : ''}`}
+                className={`ip-dot${i === pageIndex ? ' active' : ''}`}
                 onClick={() => goTo(i)}
                 aria-label={`go to ${i + 1}`}
                 role="button"
@@ -95,7 +140,9 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
               />
             ))}
           </div>
-          <button className="ip-btn" onClick={() => go(1)} aria-label="next">›</button>
+          <button className="ip-btn" onClick={nextPage} aria-label="next">
+            ›
+          </button>
         </div>
       </div>
     </DetailLayout>
