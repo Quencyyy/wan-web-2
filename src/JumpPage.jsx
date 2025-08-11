@@ -80,6 +80,29 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
             <p className="ip-text">{item.text}</p>
           </figcaption>
         </figure>
+        {/* thumbs bar */}
+        <div className="ip-thumbs" role="tablist" aria-label="thumbnails">
+          {items.map((it, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              className={`ip-thumb${i === index ? ' active' : ''}`}
+              onClick={() => goTo(i)}
+              title={it.title}
+              aria-label={`choose ${it.title}`}
+            >
+              <span
+                className="ip-thumb-img"
+                style={{
+                  backgroundImage: it.color ? 'none' : `url(${it.thumb || it.img})`,
+                  backgroundColor: it.color || 'transparent',
+                }}
+              />
+            </button>
+          ))}
+        </div>
 
         <div className="ip-pager">
           <button className="ip-btn" onClick={() => go(-1)} aria-label="prev">‹</button>
