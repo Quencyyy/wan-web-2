@@ -405,3 +405,28 @@ right: -70px;
 }
 }
 
+/* === Detail pages: idle 有外框；hover 才發光填色；不繞圈 === */
+.neon-button.neon-static{
+  background: transparent !important;
+  color: var(--btn-color) !important;
+  /* 外框（idle 顯示） */
+  border: 1px solid var(--btn-color) !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 關掉四邊線動畫 */
+.neon-button.neon-static span{ display:none !important; animation:none !important; }
+
+/* hover：照首頁一樣發光＋填色，外框隱形避免黑邊 */
+.neon-button.neon-static:hover{
+  background: var(--btn-color) !important;
+  color: #050801 !important;
+  border-color: transparent !important;   /* ← 不要黑框 */
+  box-shadow:
+    0 0 5px var(--btn-color),
+    0 0 25px var(--btn-color),
+    0 0 50px var(--btn-color),
+    0 0 200px var(--btn-color) !important;
+  -webkit-box-reflect: below 1px linear-gradient(transparent, #0005);

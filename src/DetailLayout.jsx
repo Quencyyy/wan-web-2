@@ -39,7 +39,7 @@ export default function DetailLayout({ children, bgColor = '#000000', btnText = 
       <main style={{ width: 'min(1200px, 92vw)', margin: '80px auto 40px' }}>{children}</main>
 
       <div style={{ display: 'grid', placeItems: 'center', paddingBottom: 48 }}>
-        <Link to="/" className="neon-button" style={{ ['--btn-color']: bgColor }}>
+        <Link to="/" className="neon-button neon-static" style={{ ['--btn-color']: bgColor }}>
           <span></span><span></span><span></span><span></span>
           {btnText}
         </Link>
