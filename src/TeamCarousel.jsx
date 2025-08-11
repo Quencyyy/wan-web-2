@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import './TeamCarousel.css'
 
 import themeDollCover from './assets/cover/Theme Doll.webp'
@@ -47,8 +47,10 @@ const teamMembers = [
   ]
 
 function TeamCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [displayIndex, setDisplayIndex] = useState(0)
+  const location = useLocation()
+  const initialIndex = location.state?.themeIndex || 0
+  const [currentIndex, setCurrentIndex] = useState(initialIndex)
+  const [displayIndex, setDisplayIndex] = useState(initialIndex)
   const [isAnimating, setIsAnimating] = useState(false)
   const [infoVisible, setInfoVisible] = useState(true)
 
@@ -174,6 +176,10 @@ function TeamCarousel() {
       <div className="info-button">
         <Link
           to={teamMembers[displayIndex].link}
+          state={{
+            themeIndex: displayIndex,
+            bgColor: teamMembers[displayIndex].bgColor,
+          }}
           className="neon-button"
           style={{ '--btn-color': teamMembers[displayIndex].bgColor }}
         >
