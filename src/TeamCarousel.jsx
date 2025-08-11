@@ -142,16 +142,14 @@ function TeamCarousel() {
   }, [displayIndex])
 
   const handleLinkClick = (e) => {
+    e.preventDefault()
     localStorage.setItem(STORAGE_KEY, String(displayIndex))
     const member = teamMembers[displayIndex]
-    if (member.link === '/theme.html') {
-      e.preventDefault()
-      document.getElementById('app')?.classList.add('tc-fade')
-      document
-        .querySelector('.carousel-track .card.center')
-        ?.classList.add('tc-zoom')
-      setTimeout(() => navigate(member.link), 800)
-    }
+    document.getElementById('app')?.classList.add('tc-fade')
+    document
+      .querySelector('.carousel-track .card.center')
+      ?.classList.add('tc-zoom')
+    setTimeout(() => navigate(member.link), 800)
   }
 
   return (
