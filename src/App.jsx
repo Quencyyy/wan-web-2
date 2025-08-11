@@ -12,7 +12,6 @@ function App() {
       <div className="star" />
       {meteors}
       <div id="app">
-        <a href="/theme.html" className="theme-link">主題娃娃</a>
         <TeamCarousel />
       </div>
     </>
