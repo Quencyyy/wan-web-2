@@ -5,6 +5,11 @@ import './index.css'
 import Root from './Root.jsx'
 import App from './App.jsx'
 import ThemePage from './ThemePage.jsx'
+import MapPage from './MapPage.jsx'
+import InteriorPage from './InteriorPage.jsx'
+import FacePage from './FacePage.jsx'
+import EventsPage from './EventsPage.jsx'
+import NotFound from './NotFound.jsx'
 
 const router = createBrowserRouter([
   {
@@ -12,8 +17,12 @@ const router = createBrowserRouter([
     element: <Root />,
     children: [
       { index: true, element: <App /> },
-      // Keep the nice, readable URL while staying SPA
       { path: '/theme.html', element: <ThemePage /> },
+      { path: '/map.html', element: <MapPage /> },
+      { path: '/interior.html', element: <InteriorPage /> },
+      { path: '/face.html', element: <FacePage /> },
+      { path: '/events.html', element: <EventsPage /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ])
