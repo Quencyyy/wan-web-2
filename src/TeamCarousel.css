@@ -234,7 +234,6 @@ right: -120px;
 #app.tc-fade {
   animation: tc-fade 0.8s forwards;
 }
-}
 
 .neon-button span {
   position: absolute;
