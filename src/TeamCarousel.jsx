@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import './TeamCarousel.css'
 
-import themeDollCover from './assets/cover/Theme Doll.webp'
-import mapArtCover from './assets/cover/Map Art.webp'
-import interiorDecorCover from './assets/cover/Interior Decor.webp'
-import facePaintCover from './assets/cover/Face Paint.webp'
-import eventsCover from './assets/cover/Events.webp'
+import themeDollCover     from './assets/cover/theme-doll.webp'
+import mapArtCover        from './assets/cover/map-art.webp'
+import interiorDecorCover from './assets/cover/interior-decor.webp'
+import facePaintCover     from './assets/cover/face-paint.webp'
+import eventsCover        from './assets/cover/events.webp'
 
 const teamMembers = [
     {
@@ -46,13 +46,25 @@ const teamMembers = [
     },
   ]
 
+// ------------------ 記住上次選到的主題（首頁返回時還原） ------------------
+const STORAGE_KEY = 'wan.lastIndex'
+function readSaved() {
+  const raw = localStorage.getItem(STORAGE_KEY)
+  const n = raw == null ? 0 : Number(raw)
+  return Number.isFinite(n) ? Math.min(Math.max(n, 0), teamMembers.length - 1) : 0
+}
+// --------------------------------------------------------------------------
+
 function TeamCarousel() {
-  const location = useLocation()
-  const initialIndex = location.state?.themeIndex || 0
-  const [currentIndex, setCurrentIndex] = useState(initialIndex)
-  const [displayIndex, setDisplayIndex] = useState(initialIndex)
+  const [currentIndex, setCurrentIndex] = useState(readSaved)
+  const [displayIndex, setDisplayIndex] = useState(readSaved)
   const [isAnimating, setIsAnimating] = useState(false)
   const [infoVisible, setInfoVisible] = useState(true)
+
+  // 索引改變就寫回 localStorage
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, String(currentIndex))
+  }, [currentIndex])
 
   const updateCarousel = useCallback((newIndex) => {
     if (isAnimating) return
@@ -104,36 +116,29 @@ function TeamCarousel() {
     }
   }, [currentIndex, updateCarousel])
 
+  // 背景漸變（與首頁相同）
   useEffect(() => {
   const nextColor = teamMembers[displayIndex].bgColor || '#000000'
   const base = document.querySelector('.bg-base')
   const next = document.querySelector('.bg-next')
-
   if (!base || !next) return
 
-  // 清除之前沒完成的動畫
   if (next._fadeTimeout) {
     clearTimeout(next._fadeTimeout)
     next.style.opacity = '0'
   }
-
-  // 套用新背景並淡入
   next.style.background = `radial-gradient(ellipse at top, ${nextColor}, #000)`
   next.style.opacity = '1'
 
-  // 等待淡入結束後，再蓋到 base
   const fadeTimeout = setTimeout(() => {
     base.style.background = next.style.background
     next.style.opacity = '0'
     next._fadeTimeout = null
   }, 1000)
 
-  // 用 DOM 屬性記住這次 timeout（避免被 override）
   next._fadeTimeout = fadeTimeout
-
   return () => clearTimeout(fadeTimeout)
   }, [displayIndex])
-
 
   return (
     <div>
@@ -176,10 +181,7 @@ function TeamCarousel() {
       <div className="info-button">
         <Link
           to={teamMembers[displayIndex].link}
-          state={{
-            themeIndex: displayIndex,
-            bgColor: teamMembers[displayIndex].bgColor,
-          }}
+          onClick={() => localStorage.setItem(STORAGE_KEY, String(displayIndex))}
           className="neon-button"
           style={{ '--btn-color': teamMembers[displayIndex].bgColor }}
         >
