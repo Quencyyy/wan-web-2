@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import './index.css'
 
-export default function DetailLayout({ children }) {
+export default function DetailLayout({ children, showHomeLink = true }) {
   const location = useLocation()
   const { themeIndex = 0, bgColor = '#22529eff' } = location.state || {}
 
@@ -15,9 +15,11 @@ export default function DetailLayout({ children }) {
 
   return (
     <div id="app">
-      <Link to="/" state={{ themeIndex }} className="theme-link">
-        ← 回首頁
-      </Link>
+      {showHomeLink && (
+        <Link to="/" state={{ themeIndex }} className="theme-link">
+          ← 回首頁
+        </Link>
+      )}
       {children}
     </div>
   )
