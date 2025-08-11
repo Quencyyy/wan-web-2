@@ -1,20 +1,11 @@
+import { Link } from 'react-router-dom'
 import TeamCarousel from './TeamCarousel'
-import './background.css'
 
 function App() {
-  const meteors = Array.from({ length: 15 }, (_, i) => (
-    <div key={i} className={`meteor-${i + 1}`} />
-  ))
   return (
-    <>
-      <div className="bg-base" />
-      <div className="bg-next" />
-      <div className="star" />
-      {meteors}
-      <div id="app">
-        <TeamCarousel />
-      </div>
-    </>
+    <div id="app">
+      <TeamCarousel />
+    </div>
   )
 }
 

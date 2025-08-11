@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { Link } from 'react-router-dom'
 import './TeamCarousel.css'
 
 const teamMembers = [
@@ -165,8 +166,8 @@ function TeamCarousel() {
     </div>
 
       <div className="info-button">
-        <a
-          href={teamMembers[displayIndex].link}
+        <Link
+          to={teamMembers[displayIndex].link}
           className="neon-button"
           style={{ '--btn-color': teamMembers[displayIndex].bgColor }}
         >
@@ -175,7 +176,7 @@ function TeamCarousel() {
           <span></span>
           <span></span>
           Click For More
-        </a>
+        </Link>
       </div>
 
       <div className="dots">
