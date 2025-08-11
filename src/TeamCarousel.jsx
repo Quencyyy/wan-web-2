@@ -1,37 +1,41 @@
 import { useState, useEffect, useCallback } from 'react'
 import './TeamCarousel.css'
-import { startCometTransition } from './cometTransition'
 
-  const teamMembers = [
+const teamMembers = [
     {
       name: '主題娃娃',
       role: 'Theme Doll',
       img: 'https://cdn.discordapp.com/attachments/1337350049109118986/1402392302424428695/wan.png?ex=6896621c&is=6895109c&hm=9e5ca731a64f6096c9d28e9eb50087a0ca58ceb2de612b6cf9cf3c48bf012ea9&',
       bgColor: '#22529eff',
+      link: '/theme.html',
     },
     {
       name: '地圖畫',
       role: 'Map Art',
       img: 'https://media.discordapp.net/attachments/891824277882556427/1348307718682710097/X90fuEcTpO05AAAAAElFTkSuQmCC.png?ex=6896b82a&is=689566aa&hm=4e726f0daf3f8eb2b849015129a32c3f3725ef1ffa892116fbda4d037e71d745&=&format=webp&quality=lossless&width=704&height=493',
       bgColor: '#cab29dff',
+      link: '/map.html',
     },
     {
       name: '內飾裝潢',
       role: 'Interior Decor',
       img: 'https://i.ytimg.com/vi/3E2cRuRTRBQ/maxresdefault.jpg',
       bgColor: '#bd430bff',
+      link: '/interior.html',
     },
     {
       name: '臉譜',
       role: 'Face Paint',
       img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1400500404856422503/Screenshot_2025-07-31_232206.png?ex=6896c064&is=68956ee4&hm=63370aa4037530e0b1a883c3864a2dc429348e28138f9ee28b029dd82b5096d3&',
       bgColor: '#9c3f3fff',
+      link: '/face.html',
     },
     {
       name: '活動',
       role: 'Events',
       img: 'https://cdn.discordapp.com/attachments/1337376473509527612/1354467253499858974/image.png?ex=6896b72e&is=689565ae&hm=4e4245f5168d078c117cba1786a46e8c247484dc8e66e1bf121e18cd58ceeca2&',
       bgColor: '#b47fc2ff',
+      link: '/events.html',
     },
   ]
 
@@ -162,13 +166,9 @@ function TeamCarousel() {
 
       <div className="info-button">
         <a
-          href="/gallery"
+          href={teamMembers[displayIndex].link}
           className="neon-button"
           style={{ '--btn-color': teamMembers[displayIndex].bgColor }}
-          onClick={(e) => {
-            e.preventDefault()
-            startCometTransition('/gallery')
-          }}
         >
           <span></span>
           <span></span>
