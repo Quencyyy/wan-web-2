@@ -6,7 +6,12 @@ const FALLBACK_SVG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#333"/><stop offset="1" stop-color="#222"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#bbb" font-size="22" font-family="Arial,Helvetica,sans-serif">Image not available</text></svg>`)
 
-export default function JumpPage({ items, brand = '#000000', btnText = 'Back to Home' }) {
+export default function JumpPage({
+  items,
+  brand = '#000000',
+  btnText = 'Back to Home',
+  initial = 0,
+}) {
   // --- 安全建立 pages ---
   const pages = useMemo(
     () =>
@@ -21,7 +26,7 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
   )
 
   // --- 狀態 ---
-  const [pageIndex, setPageIndex] = useState(0)
+  const [pageIndex, setPageIndex] = useState(initial)
   const [slideIndex, setSlideIndex] = useState(0)
   const [loaded, setLoaded] = useState(false)
   const [src, setSrc] = useState(() => pages?.[0]?.slides?.[0]?.img || FALLBACK_SVG)

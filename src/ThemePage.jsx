@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom'
 import JumpPage from './JumpPage'
 
 const textModules = import.meta.glob('./assets/image/Theme Doll/*/content.txt', {
@@ -11,7 +12,7 @@ const imageModules = import.meta.glob(
   { eager: true, import: 'default' },
 )
 
-const items = Object.entries(textModules)
+const itemsData = Object.entries(textModules)
   .map(([path, content]) => {
     const folder = path.replace('/content.txt', '')
     const serialStr = folder.split('/').pop()
@@ -32,9 +33,12 @@ const items = Object.entries(textModules)
     return { serial, title, text, slides }
   })
   .sort((a, b) => b.serial - a.serial)
-  .map(({ title, text, slides }) => ({ title, text, slides }))
 
 export default function ThemePage() {
+  const [searchParams] = useSearchParams()
+  const serial = parseInt(searchParams.get('s') || '', 10)
+  const initial = itemsData.findIndex((it) => it.serial === serial)
+  const items = itemsData.map(({ title, text, slides }) => ({ title, text, slides }))
   const brand = '#22529eff'
-  return <JumpPage items={items} brand={brand} />
+  return <JumpPage items={items} brand={brand} initial={initial >= 0 ? initial : 0} />
 }
