@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { IoHome } from 'react-icons/io5'
 import './InteriorPage.css'
 
 /**
@@ -8,7 +9,7 @@ import './InteriorPage.css'
  * - 內容區域置中
  * - 右上角提供「返回首頁」按鈕
  */
-export default function DetailLayout({ children, bgColor = '#000000', btnText = 'Back to Home' }) {
+export default function DetailLayout({ children, bgColor = '#000000' }) {
   const navigate = useNavigate()
   useEffect(() => {
     const base = document.querySelector('.bg-base')
@@ -42,8 +43,7 @@ export default function DetailLayout({ children, bgColor = '#000000', btnText = 
         <span className="text">Back</span>
       </button>
       <Link to="/" className="home-btn" aria-label="Home">
-        <span className="icon">🏠</span>
-        <span className="text">{btnText}</span>
+        <IoHome className="icon" />
       </Link>
       <main className="ip-main">{children}</main>
     </div>

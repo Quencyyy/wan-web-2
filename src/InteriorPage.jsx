@@ -7,5 +7,5 @@ export default function InteriorPage() {
   const [searchParams] = useSearchParams()
   const serial = parseInt(searchParams.get('s') || '', 10)
   const initial = items.findIndex((it) => it.serial === serial)
-  return <JumpPage items={items} brand={brand} initial={initial >= 0 ? initial : 0} btnText="Back to Home" />
+  return <JumpPage items={items} brand={brand} initial={initial >= 0 ? initial : 0} />
 }
