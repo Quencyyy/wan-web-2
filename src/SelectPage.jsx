@@ -101,6 +101,14 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
 
   return (
     <div>
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        className="back-btn"
+        aria-label="Back"
+      >
+        &lt;
+      </button>
       <div className="carousel-container">
         <div className="carousel-track">
           {slots.map((slot, pos) => {
@@ -128,20 +136,7 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
           <p className="member-role">{themes[displayIndex]?.role}</p>
         </div>
       </div>
-
       <div className="info-button">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="neon-button"
-          style={{ '--btn-color': brand }}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          Back
-        </button>
         <Link
           to={`${toPath}?s=${themes[displayIndex]?.serial}`}
           onClick={handleLinkClick}

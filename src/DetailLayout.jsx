@@ -38,18 +38,17 @@ export default function DetailLayout({ children, bgColor = '#000000', btnText = 
 
   return (
     <div className="ip-detail">
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        className="back-btn"
+        aria-label="Back"
+      >
+        &lt;
+      </button>
       <main className="ip-main">{children}</main>
 
       <div className="ip-home-btn">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="neon-button neon-static"
-          style={{ ['--btn-color']: bgColor }}
-        >
-          <span></span><span></span><span></span><span></span>
-          Back
-        </button>
         <Link to="/" className="neon-button neon-static" style={{ ['--btn-color']: bgColor }}>
           <span></span><span></span><span></span><span></span>
           {btnText}

@@ -65,3 +65,24 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.back-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 2rem;
+  font-weight: bold;
+  color: inherit;
+  cursor: pointer;
+}
+
+.back-btn:hover,
+.back-btn:focus {
+  border: none;
+  outline: none;
+}
