@@ -40,10 +40,17 @@
   opacity: 0;
   transform: scale(1.02);
   transition: opacity .28s ease, transform .4s ease;
+  cursor: zoom-in;
 }
 .ip-img.is-loaded {
   opacity: 1;
   transform: scale(1);
+}
+
+.ip-img:fullscreen {
+  object-fit: contain;
+  background: #000;
+  cursor: zoom-out;
 }
 
 /* 載入中/失敗的占位 */
