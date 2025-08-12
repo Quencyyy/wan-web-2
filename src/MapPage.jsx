@@ -1,39 +1,11 @@
+import { useSearchParams } from 'react-router-dom'
 import JumpPage from './JumpPage'
-import testImg from './assets/image/test-page.webp'
+import { items } from './data/map.js'
 
 export default function MapPage() {
   const brand = '#cab29dff'
-  const items = [
-    {
-      title: '地圖一',
-      text: '內容1',
-      slides: [
-        { img: testImg },
-        { img: testImg },
-        { img: testImg },
-        { img: testImg },
-      ],
-    },
-    {
-      title: '地圖二',
-      text: '內容2',
-      slides: [
-        { img: testImg },
-        { img: testImg },
-        { img: testImg },
-        { img: testImg },
-      ],
-    },
-    {
-      title: '地圖三',
-      text: '內容3',
-      slides: [
-        { img: testImg },
-        { img: testImg },
-        { img: testImg },
-        { img: testImg },
-      ],
-    },
-  ]
-  return <JumpPage items={items} brand={brand} />
+  const [searchParams] = useSearchParams()
+  const serial = parseInt(searchParams.get('s') || '', 10)
+  const initial = items.findIndex((it) => it.serial === serial)
+  return <JumpPage items={items} brand={brand} initial={initial >= 0 ? initial : 0} />
 }

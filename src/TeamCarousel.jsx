@@ -21,28 +21,28 @@ const teamMembers = [
       role: 'Map Art',
       img: mapArtCover,
       bgColor: '#cab29dff',
-      link: '/map.html',
+      link: '/map-select.html',
     },
     {
       name: '內飾裝潢',
       role: 'Interior Decor',
       img: interiorDecorCover,
       bgColor: '#bd430bff',
-      link: '/interior.html',
+      link: '/interior-select.html',
     },
     {
       name: '臉譜',
       role: 'Face Paint',
       img: facePaintCover,
       bgColor: '#9c3f3fff',
-      link: '/face.html',
+      link: '/face-select.html',
     },
     {
       name: '活動',
       role: 'Events',
       img: eventsCover,
       bgColor: '#b47fc2ff',
-      link: '/events.html',
+      link: '/events-select.html',
     },
   ]
 
