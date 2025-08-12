@@ -4,8 +4,14 @@ import { Link, useNavigate } from 'react-router-dom'
 import './TeamCarousel.css'
 
 export default function SelectPage({ themes = [], brand = '#000000', toPath = '/' }) {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [displayIndex, setDisplayIndex] = useState(0)
+  const storageKey = `select-index:${toPath}`
+  const getStored = () => {
+    const saved = parseInt(sessionStorage.getItem(storageKey) ?? '', 10)
+    if (Number.isNaN(saved)) return 0
+    return Math.min(Math.max(saved, 0), themes.length - 1)
+  }
+  const [currentIndex, setCurrentIndex] = useState(getStored)
+  const [displayIndex, setDisplayIndex] = useState(() => currentIndex)
   const [isAnimating, setIsAnimating] = useState(false)
   const [infoVisible, setInfoVisible] = useState(true)
   const navigate = useNavigate()
@@ -71,6 +77,10 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
     next.style.opacity = '0'
   }, [brand])
 
+  useEffect(() => {
+    sessionStorage.setItem(storageKey, currentIndex)
+  }, [currentIndex, storageKey])
+
   const handleLinkClick = (e) => {
     e.preventDefault()
     const t = themes[displayIndex]
@@ -78,6 +88,7 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
     document
       .querySelector('.carousel-track .card.center')
       ?.classList.add('tc-zoom')
+    sessionStorage.setItem(storageKey, displayIndex)
     setTimeout(() => navigate(`${toPath}?s=${t.serial}`), 800)
   }
 
