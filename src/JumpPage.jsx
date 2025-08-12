@@ -229,10 +229,7 @@ export default function JumpPage({
         </div>
       </div>
 
-        <div className="ip-pager">
-          <button className="ip-btn" onClick={prevPage} aria-label="prev">‹</button>
-          <button className="ip-btn" onClick={nextPage} aria-label="next">›</button>
-        </div>
+        {/* 取消頁面切換箭頭 */}
       </div>
 
       {zoom && (
