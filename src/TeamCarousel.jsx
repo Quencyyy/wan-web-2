@@ -160,9 +160,6 @@ function TeamCarousel() {
       </div>
       
       <div className="carousel-container">
-        <button className="nav-arrow left" onClick={() => updateCarousel(currentIndex - 1)}>
-          ‹
-        </button>
         <div className="carousel-track">
           {teamMembers.map((member, i) => {
             const offset = (i - currentIndex + teamMembers.length) % teamMembers.length
@@ -184,11 +181,8 @@ function TeamCarousel() {
               </div>
             )
           })}
+        </div>
       </div>
-      <button className="nav-arrow right" onClick={() => updateCarousel(currentIndex + 1)}>
-        ›
-      </button>
-    </div>
 
       <div className="info-button">
         <Link
