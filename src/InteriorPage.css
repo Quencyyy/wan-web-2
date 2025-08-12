@@ -112,6 +112,7 @@
 
   line-height: 1.5;                 /* 與下列 max-height 配對，避免邊界誤差 */
   max-height: calc(1em * 1.5 * 2);  /* 2 行 */
+  color: #fff;
 }
 
 /* 展開狀態：拿掉截斷限制 */
