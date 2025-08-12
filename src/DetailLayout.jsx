@@ -44,7 +44,7 @@ export default function DetailLayout({ children, bgColor = '#000000', btnText = 
         className="back-btn"
         aria-label="Back"
       >
-        &lt;
+        &lt; Back
       </button>
       <main className="ip-main">{children}</main>
 
