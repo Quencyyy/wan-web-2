@@ -107,7 +107,7 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
         className="back-btn"
         aria-label="Back"
       >
-        &lt;
+        &lt; Back
       </button>
       <div className="carousel-container">
         <div className="carousel-track">

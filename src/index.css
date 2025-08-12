@@ -76,8 +76,8 @@ button:focus-visible {
   border: none;
   border-radius: 0;
   font-size: 2rem;
-  font-weight: bold;
-  color: inherit;
+  font-weight: normal;
+  color: #fff;
   cursor: pointer;
 }
 
