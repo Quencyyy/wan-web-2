@@ -138,9 +138,8 @@ pointer-events: none;
 
 .member-info {
   position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 10px; /* 頂端距離 */
+  width: 100%;
   text-align: center;
   z-index: 10;
   transition: all 0.5s ease-out;
