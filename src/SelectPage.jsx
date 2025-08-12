@@ -102,13 +102,6 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
   return (
     <div>
       <div className="carousel-container">
-        <button
-          className="nav-arrow left"
-          onClick={() => updateCarousel(currentIndex - 1)}
-          disabled={currentIndex <= 0}
-        >
-          ‹
-        </button>
         <div className="carousel-track">
           {slots.map((slot, pos) => {
             let className = 'card'
@@ -130,13 +123,6 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
             )
           })}
         </div>
-        <button
-          className="nav-arrow right"
-          onClick={() => updateCarousel(currentIndex + 1)}
-          disabled={currentIndex >= themes.length - 1}
-        >
-          ›
-        </button>
         <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
           <h2 className="member-name">{themes[displayIndex]?.name}</h2>
           <p className="member-role">{themes[displayIndex]?.role}</p>

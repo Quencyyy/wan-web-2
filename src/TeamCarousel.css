@@ -352,47 +352,6 @@ background: #fff;
 transform: scale(1.2);
 }
 
-.nav-arrow {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 20;
-  font-size: 1.5rem;
-  outline: none;
-  padding-bottom: 4px;
-  opacity: 0;
-  pointer-events: auto;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  color: transparent;
-}
-
-.nav-arrow:hover {
-background: rgba(255, 255, 255, 0.4);
-transform: translateY(-50%) scale(1.1);
-}
-
-.nav-arrow.left {
-left: 20px;
-padding-right: 3px;
-}
-
-.nav-arrow.right {
-right: 20px;
-padding-left: 3px;
-}
-
-.nav-arrow:disabled {
-  pointer-events: none;
-}
 
 @media (max-width: 768px) {
 .about-title {
