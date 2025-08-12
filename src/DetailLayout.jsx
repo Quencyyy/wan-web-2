@@ -38,13 +38,13 @@ export default function DetailLayout({ children, bgColor = '#000000', btnText = 
 
   return (
     <div className="ip-detail">
-      <button
-        type="button"
-        onClick={() => navigate(-1)}
-        className="back-btn"
-        aria-label="Back"
-      >
-        &lt; Back
+      <button type="button" onClick={() => navigate(-1)} className="back-btn" aria-label="Back">
+        <span 
+          className="arrow">&lt;
+        </span>
+        <span 
+          className="text">Back
+        </span>
       </button>
       <main className="ip-main">{children}</main>
 

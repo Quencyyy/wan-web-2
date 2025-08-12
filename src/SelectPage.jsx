@@ -101,13 +101,13 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
 
   return (
     <div>
-      <button
-        type="button"
-        onClick={() => navigate(-1)}
-        className="back-btn"
-        aria-label="Back"
-      >
-        &lt; Back
+      <button type="button" onClick={() => navigate(-1)} className="back-btn" aria-label="Back">
+        <span
+          className="arrow">&lt;
+        </span>
+        <span
+          className="text">Back
+        </span>
       </button>
       <div className="carousel-container">
         <div className="carousel-track">
