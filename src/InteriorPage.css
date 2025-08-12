@@ -109,6 +109,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  white-space: pre-line;
 
   line-height: 1.5;                 /* 與下列 max-height 配對，避免邊界誤差 */
   max-height: calc(1em * 1.5 * 2);  /* 2 行 */
@@ -120,6 +121,7 @@
   -webkit-line-clamp: initial;
   -webkit-box-orient: initial;
   overflow: visible;
+  white-space: pre-line;
   max-height: none;
 }
 
