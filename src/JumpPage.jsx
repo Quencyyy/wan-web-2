@@ -9,7 +9,6 @@ const FALLBACK_SVG =
 export default function JumpPage({
   items,
   brand = '#000000',
-  btnText = 'Back to Home',
   initial = 0,
 }) {
   // --- 安全建立 pages ---
@@ -156,7 +155,7 @@ export default function JumpPage({
   }, [prevPage, nextPage, isSwitching])
 
   return (
-    <DetailLayout bgColor={brand} btnText={btnText}>
+    <DetailLayout bgColor={brand}>
       <div className="ip-wrap" ref={wrapRef}>
         <figure className="ip-view fade-in-up">
           <div className="ip-media">
