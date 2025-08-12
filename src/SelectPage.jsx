@@ -13,13 +13,13 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
   const updateCarousel = useCallback(
     (newIndex) => {
       if (isAnimating) return
+      if (newIndex < 0 || newIndex >= themes.length) return
       setIsAnimating(true)
-      const index = (newIndex + themes.length) % themes.length
-      setCurrentIndex(index)
+      setCurrentIndex(newIndex)
       setInfoVisible(false)
 
       setTimeout(() => {
-        setDisplayIndex(index)
+        setDisplayIndex(newIndex)
         setInfoVisible(true)
       }, 300)
 
@@ -81,30 +81,49 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
     setTimeout(() => navigate(`${toPath}?s=${t.serial}`), 800)
   }
 
+  const slots = []
+  for (let offset = -2; offset <= 2; offset++) {
+    const idx = currentIndex + offset
+    if (idx >= 0 && idx < themes.length) slots.push({ idx, theme: themes[idx] })
+    else slots.push(null)
+  }
+
   return (
     <div>
       <div className="carousel-container">
-        <button className="nav-arrow left" onClick={() => updateCarousel(currentIndex - 1)}>
+        <button
+          className="nav-arrow left"
+          onClick={() => updateCarousel(currentIndex - 1)}
+          disabled={currentIndex <= 0}
+        >
           ‹
         </button>
         <div className="carousel-track">
-          {themes.map((t, i) => {
-            const offset = (i - currentIndex + themes.length) % themes.length
+          {slots.map((slot, pos) => {
             let className = 'card'
-            if (offset === 0) className += ' center'
-            else if (offset === 1) className += ' right-1'
-            else if (offset === 2) className += ' right-2'
-            else if (offset === themes.length - 1) className += ' left-1'
-            else if (offset === themes.length - 2) className += ' left-2'
-            else className += ' hidden'
+            if (pos === 2) className += ' center'
+            else if (pos === 3) className += ' right-1'
+            else if (pos === 4) className += ' right-2'
+            else if (pos === 1) className += ' left-1'
+            else if (pos === 0) className += ' left-2'
+            if (!slot) className += ' placeholder'
             return (
-              <div key={i} className={className} data-index={i} onClick={() => updateCarousel(i)}>
-                <img src={t.img} alt={t.name} />
+              <div
+                key={slot ? slot.idx : `p${pos}`}
+                className={className}
+                data-index={slot?.idx}
+                onClick={() => slot && updateCarousel(slot.idx)}
+              >
+                {slot ? <img src={slot.theme.img} alt={slot.theme.name} /> : <span>X</span>}
               </div>
             )
           })}
         </div>
-        <button className="nav-arrow right" onClick={() => updateCarousel(currentIndex + 1)}>
+        <button
+          className="nav-arrow right"
+          onClick={() => updateCarousel(currentIndex + 1)}
+          disabled={currentIndex >= themes.length - 1}
+        >
           ›
         </button>
         <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
