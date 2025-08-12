@@ -5,6 +5,7 @@ import './index.css'
 import Root from './Root.jsx'
 import App from './App.jsx'
 import ThemePage from './ThemePage.jsx'
+import ThemeSelectPage from './ThemeSelectPage.jsx'
 import MapPage from './MapPage.jsx'
 import InteriorPage from './InteriorPage.jsx'
 import FacePage from './FacePage.jsx'
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
     element: <Root />,
     children: [
       { index: true, element: <App /> },
+      { path: '/theme-select.html', element: <ThemeSelectPage /> },
       { path: '/theme.html', element: <ThemePage /> },
       { path: '/map.html', element: <MapPage /> },
       { path: '/interior.html', element: <InteriorPage /> },

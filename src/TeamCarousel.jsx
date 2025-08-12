@@ -14,7 +14,7 @@ const teamMembers = [
       role: 'Theme Doll',
       img: themeDollCover,
       bgColor: '#22529eff',
-      link: '/theme.html',
+      link: '/theme-select.html',
     },
     {
       name: '地圖畫',
