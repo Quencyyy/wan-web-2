@@ -204,17 +204,6 @@ function TeamCarousel() {
           Click For More
         </Link>
       </div>
-
-      <div className="dots">
-        {teamMembers.map((_, i) => (
-          <div
-            key={i}
-            className={`dot${i === currentIndex ? ' active' : ''}`}
-            data-index={i}
-            onClick={() => updateCarousel(i)}
-          />
-        ))}
-      </div>
     </div>
   )
 }
