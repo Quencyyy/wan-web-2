@@ -24,8 +24,8 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
   const [loaded, setLoaded] = useState(false)
   const [src, setSrc] = useState(pages[0]?.slides[0]?.img)
   const wrapRef = useRef(null)
-  const imgRef = useRef(null)
   const touchStartX = useRef(0)
+  const [zoom, setZoom] = useState(false)
 
   const prevPage = useCallback(
     () => setPageIndex((p) => (p - 1 + pages.length) % pages.length),
@@ -52,23 +52,17 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
     setSrc(currentSlide.img)
   }, [currentSlide])
 
-  const toggleFullscreen = useCallback(() => {
-    if (document.fullscreenElement) {
-      document.exitFullscreen()
-    } else {
-      imgRef.current?.requestFullscreen()
-    }
-  }, [])
+  const toggleZoom = useCallback(() => setZoom((z) => !z), [])
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'ArrowLeft') prevPage()
       if (e.key === 'ArrowRight') nextPage()
-      if (e.key === 'Escape' && document.fullscreenElement) document.exitFullscreen()
+      if (e.key === 'Escape' && zoom) setZoom(false)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [prevPage, nextPage])
+  }, [prevPage, nextPage, zoom])
 
   useEffect(() => {
     const el = wrapRef.current
@@ -93,7 +87,6 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
           <div className="ip-media">
             <div className={`ip-ph ${loaded ? 'hide' : ''}`}>Loading…</div>
             <img
-              ref={imgRef}
               className={`ip-img ${loaded ? 'is-loaded' : ''}`}
               src={src}
               alt={current.title}
@@ -104,7 +97,7 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
               }}
               decoding="async"
               loading="eager"
-              onClick={toggleFullscreen}
+              onClick={() => setZoom(true)}
             />
           </div>
 
@@ -158,6 +151,11 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
           </button>
         </div>
       </div>
+      {zoom && (
+        <div className="ip-zoom" onClick={toggleZoom}>
+          <img src={src} alt={current.title} onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
     </DetailLayout>
   )
 }

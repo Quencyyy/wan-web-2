@@ -47,9 +47,20 @@
   transform: scale(1);
 }
 
-.ip-img:fullscreen {
+.ip-zoom {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.8);
+  z-index: 1000;
+}
+
+.ip-zoom img {
+  max-width: 90vw;
+  max-height: 90vh;
   object-fit: contain;
-  background: #000;
   cursor: zoom-out;
 }
 
