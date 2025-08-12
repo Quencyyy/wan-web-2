@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { IoHome } from 'react-icons/io5'
 
 import './TeamCarousel.css'
 
@@ -109,6 +110,9 @@ export default function SelectPage({ themes = [], brand = '#000000', toPath = '/
           className="text">Back
         </span>
       </button>
+      <Link to="/" className="home-btn" aria-label="Home">
+        <IoHome className="icon" />
+      </Link>
       <div className="carousel-container">
         <div className="carousel-track">
           {slots.map((slot, pos) => {
