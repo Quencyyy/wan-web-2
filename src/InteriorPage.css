@@ -95,32 +95,46 @@
 /* 說明文字與展開切換 */
 .ip-desc { text-align: center; }
 
-.ip-text {
-  color: rgba(255,255,255,.9);
-  text-align: center;
-  font-size: 1rem;
-  margin: 0;
-  line-height: 1.4;
-  min-height: calc(1.4em * 2);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
+/* 說明區容器：置中排列 */
+.ip-desc {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 4px;
 }
 
+/* 預設：三行截斷（-webkit-line-clamp 需要三件套） */
+.ip-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+
+  line-height: 1.5;                 /* 與下列 max-height 配對，避免邊界誤差 */
+  max-height: calc(1em * 1.5 * 2);  /* 2 行 */
+}
+
+/* 展開狀態：拿掉截斷限制 */
 .ip-text.is-expanded {
   display: block;
   -webkit-line-clamp: initial;
+  -webkit-box-orient: initial;
+  overflow: visible;
+  max-height: none;
 }
 
+/* 「更多 / 收合」按鈕 */
 .ip-more {
-  background: none;
-  border: none;
-  color: rgba(255,255,255,.6);
+  margin-top: 2px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.35);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
   font-size: .9rem;
-  margin-top: 4px;
   cursor: pointer;
 }
+.ip-more:hover { background: rgba(255,255,255,.15); }
 
 .ip-pager {
   display: grid;
@@ -215,3 +229,6 @@
     font-size: .9rem;
   }
 }
+
+
+

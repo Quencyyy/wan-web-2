@@ -37,6 +37,28 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
   const current = pages?.[pageIndex] ?? { title: '', text: '', slides: [] }
   const currentSlide = current?.slides?.[slideIndex]
 
+  useEffect(() => {
+    const el = textRef.current
+    if (!el) return
+    const recalc = () => {
+      // 回到收合狀態再量，避免展開狀態誤判
+      setShowMore(false)
+      // +1 避免邊界誤差
+      setHasOverflow(el.scrollHeight > el.clientHeight + 1)
+    }
+    recalc()
+
+    // 等下一個 animation frame 再量一次，排版更穩
+    const raf = requestAnimationFrame(recalc)
+    const onResize = () => recalc()
+    window.addEventListener('resize', onResize)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [pageIndex, current.text])
+
   // --- 防連點封裝 ---
   const lockThen = useCallback((fn, lockMs = 300) => {
     if (isSwitching) return
@@ -187,21 +209,28 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
           </div>
         </figure>
 
-        <div>
-          <h2 className="ip-title">{current.title}</h2>
-          <div className="ip-desc">
-            <p ref={textRef} className={`ip-text${showMore ? ' is-expanded' : ''}`}>{current.text}</p>
-            {hasOverflow && (
-              <button
-                type="button"
-                className="ip-more"
-                onClick={() => setShowMore((v) => !v)}
-              >
-                {showMore ? '收合' : '更多'}
-              </button>
-            )}
-          </div>
+      <div>
+        <h2 className="ip-title">{current.title}</h2>
+
+        <div className="ip-desc">
+          <p
+            ref={textRef}
+            className={`ip-text${showMore ? ' is-expanded' : ''}`}
+          >
+            {current.text}
+          </p>
+
+          {hasOverflow && (
+            <button
+              type="button"
+              className="ip-more"
+              onClick={() => setShowMore(v => !v)}
+            >
+              {showMore ? '收合' : '更多'}
+            </button>
+          )}
         </div>
+      </div>
 
         <div className="ip-pager">
           <button className="ip-btn" onClick={prevPage} aria-label="prev">‹</button>
