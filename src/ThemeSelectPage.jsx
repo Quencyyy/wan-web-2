@@ -108,11 +108,6 @@ export default function ThemeSelectPage() {
 
   return (
     <div>
-      <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
-        <h2 className="member-name">{themes[displayIndex]?.name}</h2>
-        <p className="member-role">{themes[displayIndex]?.role}</p>
-      </div>
-
       <div className="carousel-container">
         <button className="nav-arrow left" onClick={() => updateCarousel(currentIndex - 1)}>
           ‹
@@ -137,9 +132,25 @@ export default function ThemeSelectPage() {
         <button className="nav-arrow right" onClick={() => updateCarousel(currentIndex + 1)}>
           ›
         </button>
+        <div className="member-info" style={{ opacity: infoVisible ? 1 : 0 }}>
+          <h2 className="member-name">{themes[displayIndex]?.name}</h2>
+          <p className="member-role">{themes[displayIndex]?.role}</p>
+        </div>
       </div>
 
       <div className="info-button">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="neon-button"
+          style={{ '--btn-color': '#666666' }}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          Back
+        </button>
         <Link
           to={`/theme.html?s=${themes[displayIndex]?.serial}`}
           onClick={handleLinkClick}

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './TeamCarousel.css' // for .neon-button style
 import './InteriorPage.css'
 
@@ -10,6 +10,7 @@ import './InteriorPage.css'
  * - 底部提供「返回首頁」按鈕（沿用 .neon-button 樣式）
  */
 export default function DetailLayout({ children, bgColor = '#000000', btnText = 'Back to Home' }) {
+  const navigate = useNavigate()
   useEffect(() => {
     const base = document.querySelector('.bg-base')
     const next = document.querySelector('.bg-next')
@@ -40,6 +41,15 @@ export default function DetailLayout({ children, bgColor = '#000000', btnText = 
       <main className="ip-main">{children}</main>
 
       <div className="ip-home-btn">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="neon-button neon-static"
+          style={{ ['--btn-color']: bgColor }}
+        >
+          <span></span><span></span><span></span><span></span>
+          Back
+        </button>
         <Link to="/" className="neon-button neon-static" style={{ ['--btn-color']: bgColor }}>
           <span></span><span></span><span></span><span></span>
           {btnText}
