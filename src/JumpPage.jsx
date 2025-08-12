@@ -89,14 +89,6 @@ export default function JumpPage({
     [pages.length, lockThen],
   )
 
-  const goTo = useCallback((i) => {
-    lockThen(() => {
-      if (!pages.length) return
-      const clamped = Math.min(Math.max(i, 0), pages.length - 1)
-      setPageIndex(clamped)
-    })
-  }, [pages.length, lockThen])
-
   // 換頁時重置 slideIndex
   useEffect(() => {
     setSlideIndex(0)
@@ -239,18 +231,6 @@ export default function JumpPage({
 
         <div className="ip-pager">
           <button className="ip-btn" onClick={prevPage} aria-label="prev">‹</button>
-          <div className="ip-dots">
-            {pages.map((_, i) => (
-              <div
-                key={i}
-                className={`ip-dot${i === pageIndex ? ' active' : ''}`}
-                onClick={() => goTo(i)}
-                aria-label={`go to ${i + 1}`}
-                role="button"
-                tabIndex={0}
-              />
-            ))}
-          </div>
           <button className="ip-btn" onClick={nextPage} aria-label="next">›</button>
         </div>
       </div>
