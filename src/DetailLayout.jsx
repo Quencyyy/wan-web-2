@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import './TeamCarousel.css' // for .neon-button style
+import './InteriorPage.css'
 
 /**
  * 共用的細節頁版型：
@@ -35,10 +36,10 @@ export default function DetailLayout({ children, bgColor = '#000000', btnText = 
   }, [bgColor])
 
   return (
-    <div style={{ position: 'relative', zIndex: 1, width: '100%' }}>
-      <main style={{ width: 'min(1200px, 92vw)', margin: '80px auto 40px' }}>{children}</main>
+    <div className="ip-detail">
+      <main className="ip-main">{children}</main>
 
-      <div style={{ display: 'grid', placeItems: 'center', paddingBottom: 48 }}>
+      <div className="ip-home-btn">
         <Link to="/" className="neon-button neon-static" style={{ ['--btn-color']: bgColor }}>
           <span></span><span></span><span></span><span></span>
           {btnText}

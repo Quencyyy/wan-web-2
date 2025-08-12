@@ -29,6 +29,9 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
   const [isSwitching, setIsSwitching] = useState(false) // 防連點
   const wrapRef = useRef(null)
   const touchStartX = useRef(0)
+  const textRef = useRef(null)
+  const [showMore, setShowMore] = useState(false)
+  const [hasOverflow, setHasOverflow] = useState(false)
 
   // --- 便利取值（皆加上 ? 安全存取）---
   const current = pages?.[pageIndex] ?? { title: '', text: '', slides: [] }
@@ -71,6 +74,14 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
   useEffect(() => {
     setSlideIndex(0)
   }, [pageIndex])
+
+  // 檢查說明文字是否超過兩行
+  useEffect(() => {
+    const el = textRef.current
+    if (!el) return
+    setShowMore(false)
+    setHasOverflow(el.scrollHeight > el.clientHeight + 1)
+  }, [current.text])
 
   // 預載下一頁第一張（安全檢查避免 undefined）
   useEffect(() => {
@@ -178,7 +189,18 @@ export default function JumpPage({ items, brand = '#000000', btnText = 'Back to 
 
         <div>
           <h2 className="ip-title">{current.title}</h2>
-          <p className="ip-text">{current.text}</p>
+          <div className="ip-desc">
+            <p ref={textRef} className={`ip-text${showMore ? ' is-expanded' : ''}`}>{current.text}</p>
+            {hasOverflow && (
+              <button
+                type="button"
+                className="ip-more"
+                onClick={() => setShowMore((v) => !v)}
+              >
+                {showMore ? '收合' : '更多'}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="ip-pager">
