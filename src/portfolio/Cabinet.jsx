@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ToyBox from './ToyBox'
 import { categories, countByCategory, works } from './works'
@@ -13,6 +13,37 @@ function useColumns() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
   return cols
+}
+
+// 一層層板：捲到畫面裡才讓盒子一個個彈出來
+function Shelf({ row, cols }) {
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window)) return setShown(true)
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className={`shelf${shown ? ' is-in' : ''}`} style={{ '--cols': cols }}>
+      <div className="shelf-row">
+        {row.map((w, i) => (
+          <ToyBox key={w.slug} work={w} index={i} />
+        ))}
+      </div>
+      <div className="shelf-plank" aria-hidden="true" />
+    </div>
+  )
 }
 
 export default function Cabinet({ id }) {
@@ -52,15 +83,10 @@ export default function Cabinet({ id }) {
       </div>
 
       <div className="cab-body pf-container">
+        <div className="cab-awning" aria-hidden="true" />
         {shelves.map((row, i) => (
-          <div className="shelf" key={i} style={{ '--cols': cols }}>
-            <div className="shelf-row">
-              {row.map((w) => (
-                <ToyBox key={w.slug} work={w} />
-              ))}
-            </div>
-            <div className="shelf-plank" aria-hidden="true" />
-          </div>
+          // 換類別時 key 跟著變，盒子會重新彈出來
+          <Shelf key={`${active}-${cols}-${i}`} row={row} cols={cols} />
         ))}
       </div>
     </section>

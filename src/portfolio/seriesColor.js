@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 
 // 從封面圖抓出系列主色，當作玩具盒的包裝色。
-// 偏向飽和度高的像素，再把亮度壓到白字讀得清楚的範圍。
+// 偏向飽和度高的像素，再調成粉嫩的馬卡龍色（深色字讀得清楚）。
 
 const cache = new Map()
-const FALLBACK = '#4a5578'
+const FALLBACK = 'hsl(335 80% 86%)'
 
 function rgbToHsl(r, g, b) {
   r /= 255
@@ -46,8 +46,8 @@ function extract(img) {
   const best = buckets.reduce((a, b) => (b.w > a.w ? b : a))
   if (best.w === 0) return FALLBACK
   const hue = Math.round(best.h / best.w)
-  const sat = Math.round(Math.min(Math.max((best.s / best.w) * 100, 45), 75))
-  return `hsl(${hue} ${sat}% 42%)`
+  const sat = Math.round(Math.min(Math.max((best.s / best.w) * 100, 55), 85))
+  return `hsl(${hue} ${sat}% 85%)`
 }
 
 export function useSeriesColor(src) {

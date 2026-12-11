@@ -18,7 +18,14 @@ export default function HomePage() {
             <p className="hero-sign">
               <span>WAN</span> TOY BOX
             </p>
-            <h1 className="hero-title">方塊娃娃收藏櫃</h1>
+            <h1 className="hero-title" aria-label="方塊娃娃收藏櫃">
+              {/* 每個字分開，進場時一個個彈跳 */}
+              {[...'方塊娃娃收藏櫃'].map((ch, i) => (
+                <span key={i} style={{ '--i': i }} aria-hidden="true">
+                  {ch}
+                </span>
+              ))}
+            </h1>
             <p className="hero-lede">
               把喜歡的角色做成 Minecraft 方塊娃娃，一個系列一盒。從{oldest.title}到{featured.title}，櫃子裡已經擺了{' '}
               {works.length} 盒。
@@ -49,7 +56,11 @@ export default function HomePage() {
           </div>
 
           <div className="hero-stage">
-            <div className="hero-spot" aria-hidden="true" />
+            <div className="hero-halo" aria-hidden="true" />
+            <span className="sparkle s1" aria-hidden="true" />
+            <span className="sparkle s2" aria-hidden="true" />
+            <span className="sparkle s3" aria-hidden="true" />
+            <span className="sparkle s4" aria-hidden="true" />
             <div className="hero-box">
               <ToyBox work={featured} size="lg" />
             </div>

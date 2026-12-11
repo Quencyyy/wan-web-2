@@ -21,6 +21,13 @@ export default function Layout() {
 
   return (
     <div className="pf">
+      {/* 背景飄動的粉色泡泡 */}
+      <div className="pf-bg" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <header className="pf-nav">
         <div className="pf-container pf-nav-inner">
           <Link to="/" className="pf-logo" aria-label="回首頁">
@@ -44,7 +51,7 @@ export default function Layout() {
       <footer className="pf-footer">
         <div className="pf-container pf-footer-inner">
           <span>© {new Date().getFullYear()} WAN</span>
-          <span>Minecraft 方塊娃娃收藏櫃</span>
+          <span>Minecraft 方塊娃娃收藏櫃 ♡</span>
         </div>
       </footer>
     </div>
