@@ -35,6 +35,8 @@ export default function WorkDetailPage() {
   }
 
   const cat = categories.find((c) => c.id === work.category)
+  // 娃娃、臉譜是「一盒內容物」；內裝、地圖畫這類作品改叫作品資訊
+  const isDoll = work.category === 'theme-doll' || work.category === 'face-paint'
   const newer = works[index - 1]
   const older = works[index + 1]
   const n = work.slides.length
@@ -123,7 +125,7 @@ export default function WorkDetailPage() {
             </div>
             <div className="back-body">
               <h1 className="back-title">{work.title}</h1>
-              <p className="back-sub">WAN 方塊娃娃 · {cat?.name}系列</p>
+              <p className="back-sub">{isDoll ? `WAN 方塊娃娃 · ${cat?.name}系列` : `WAN · ${cat?.name}作品`}</p>
               {work.desc?.length > 0 && (
                 <div className="back-desc">
                   {work.desc.map((d) => (
@@ -134,7 +136,7 @@ export default function WorkDetailPage() {
 
               {work.details.length > 0 && (
                 <div className="back-block">
-                  <h2>盒內容物</h2>
+                  <h2>{isDoll ? '盒內容物' : '作品資訊'}</h2>
                   <ul className="checklist">
                     {work.details.map((d) => (
                       <li key={d}>{d}</li>
