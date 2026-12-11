@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Cabinet from './Cabinet'
-import ToyBox from './ToyBox'
 import { works } from './works'
 
 export default function HomePage() {
@@ -13,6 +12,11 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
+        {/* 標題四周閃爍的星星 */}
+        <span className="sparkle s1" aria-hidden="true" />
+        <span className="sparkle s2" aria-hidden="true" />
+        <span className="sparkle s3" aria-hidden="true" />
+        <span className="sparkle s4" aria-hidden="true" />
         <div className="pf-container hero-inner">
           <div className="hero-text">
             <p className="hero-sign">
@@ -53,18 +57,6 @@ export default function HomePage() {
                 打開最新一盒
               </Link>
             </div>
-          </div>
-
-          <div className="hero-stage">
-            <div className="hero-halo" aria-hidden="true" />
-            <span className="sparkle s1" aria-hidden="true" />
-            <span className="sparkle s2" aria-hidden="true" />
-            <span className="sparkle s3" aria-hidden="true" />
-            <span className="sparkle s4" aria-hidden="true" />
-            <div className="hero-box">
-              <ToyBox work={featured} size="lg" />
-            </div>
-            <div className="hero-pedestal" aria-hidden="true" />
           </div>
         </div>
       </section>
