@@ -1,0 +1,698 @@
+/* ===== 新版作品集樣式（所有 class 以 pf- 開頭，不影響舊頁面） ===== */
+
+html.pf-root,
+html.pf-root body {
+  height: auto;
+  overflow: visible;
+  overflow-x: hidden;
+  background: #0b0f1c;
+}
+html.pf-root body {
+  display: block;
+}
+
+.pf {
+  --bg: #0b0f1c;
+  --surface: #131a2c;
+  --surface-2: #1a2238;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #eef1f8;
+  --muted: #8f99b3;
+  --accent: #7ea6ff;
+  --accent-ink: #0b1430;
+  --pink: #ff8fb8;
+  --radius: 14px;
+  --pixel: 4px;
+
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(126, 166, 255, 0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(255, 143, 184, 0.07), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans TC', system-ui, -apple-system, 'PingFang TC', sans-serif;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.pf *,
+.pf *::before,
+.pf *::after {
+  box-sizing: border-box;
+}
+
+.pf a {
+  color: inherit;
+  font-weight: inherit;
+}
+.pf a:hover {
+  color: inherit;
+}
+
+.pf h1,
+.pf h2,
+.pf h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.pf button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pf-container {
+  width: min(1180px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.pf-muted {
+  color: var(--muted);
+}
+
+.pf-eyebrow {
+  margin: 0 0 12px;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+/* ---------- 導覽列 ---------- */
+.pf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: rgba(11, 15, 28, 0.72);
+  border-bottom: 1px solid var(--line);
+}
+.pf-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.pf-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em;
+}
+.pf-logo-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  box-shadow:
+    var(--pixel) var(--pixel) 0 var(--pink);
+}
+.pf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 15px;
+}
+.pf-nav-links a {
+  color: var(--muted) !important;
+  transition: color 0.2s;
+}
+.pf-nav-links a:hover,
+.pf-nav-links a.active {
+  color: var(--text) !important;
+}
+.pf-nav-links .pf-nav-cta {
+  color: var(--text) !important;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* ---------- 按鈕 ---------- */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500 !important;
+  border: 1px solid transparent;
+  transition:
+    transform 0.15s,
+    background 0.2s,
+    border-color 0.2s;
+}
+.pf-btn:hover {
+  transform: translateY(-1px);
+}
+.pf-btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+  box-shadow: var(--pixel) var(--pixel) 0 rgba(126, 166, 255, 0.25);
+}
+.pf-btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+}
+.pf-btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.pf-btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+/* ---------- Hero ---------- */
+.pf-hero {
+  padding: 96px 0 72px;
+}
+.pf-hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.pf-hero-title {
+  font-size: clamp(36px, 5.2vw, 64px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.pf-hero-lede {
+  max-width: 34em;
+  margin: 24px 0 32px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.pf-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pf-hero-stack {
+  position: relative;
+  aspect-ratio: 5 / 4;
+}
+.pf-stack-item {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pf-stack-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pf-stack-0 {
+  inset: 8% 4% 22% 10%;
+  z-index: 3;
+  transform: rotate(-2deg);
+}
+.pf-stack-1 {
+  width: 44%;
+  aspect-ratio: 4 / 5;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  transform: rotate(4deg);
+}
+.pf-stack-2 {
+  width: 38%;
+  aspect-ratio: 1;
+  left: 0;
+  bottom: 2%;
+  z-index: 2;
+  transform: rotate(-6deg);
+}
+.pf-hero-stack:hover .pf-stack-0 {
+  transform: rotate(-1deg) translateY(-6px);
+}
+.pf-hero-stack:hover .pf-stack-1 {
+  transform: rotate(6deg) translate(6px, 4px);
+}
+.pf-hero-stack:hover .pf-stack-2 {
+  transform: rotate(-8deg) translate(-6px, 4px);
+}
+
+/* ---------- 區塊 ---------- */
+.pf-section {
+  padding: 56px 0;
+}
+.pf-page-top {
+  padding-top: 64px;
+}
+.pf-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.pf-section h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+.pf-page-title {
+  font-size: clamp(32px, 4vw, 48px);
+  margin-bottom: 28px !important;
+}
+.pf-link-arrow {
+  color: var(--muted) !important;
+  font-size: 15px;
+}
+.pf-link-arrow::after {
+  content: ' →';
+}
+.pf-link-arrow:hover {
+  color: var(--text) !important;
+}
+
+/* ---------- 作品卡片 ---------- */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.pf-card {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.pf-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(126, 166, 255, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+.pf-card-media,
+.pf-gallery-main {
+  position: relative;
+  overflow: hidden;
+  background: #070a14;
+}
+.pf-card-media {
+  aspect-ratio: 4 / 3;
+}
+/* 用模糊的同一張圖墊底，比例不同的圖也不會被裁掉 */
+.pf-card-media::before,
+.pf-gallery-main::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: var(--img) center / cover;
+  filter: blur(24px) brightness(0.55) saturate(1.2);
+}
+.pf-card-media img,
+.pf-gallery-main img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+.pf-card:hover .pf-card-media img {
+  transform: scale(1.04);
+}
+.pf-card-body {
+  padding: 16px 18px 20px;
+}
+.pf-card-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pf-dot::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: var(--muted);
+}
+.pf-card-title {
+  margin-top: 6px !important;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* ---------- 類別 ---------- */
+.pf-cats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.pf-cat {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.pf-cat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.pf-cat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 10, 20, 0.9), transparent 55%);
+}
+.pf-cat:hover img {
+  transform: scale(1.05);
+}
+.pf-cat.is-empty img {
+  filter: grayscale(1) brightness(0.6);
+}
+.pf-cat-label {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pf-cat-label strong {
+  font-size: 17px;
+}
+.pf-cat-label span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 關於 / 聯絡 ---------- */
+.pf-about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.pf-about-body p {
+  margin: 0;
+  font-size: 17px;
+}
+.pf-placeholder {
+  color: var(--muted);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.pf-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 40px;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(126, 166, 255, 0.16), rgba(255, 143, 184, 0.1)),
+    var(--surface);
+  border: 1px solid var(--line);
+}
+.pf-contact p {
+  margin: 8px 0 0;
+}
+.pf-contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pf-warp {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  color: #c9d6ff;
+}
+
+/* ---------- 作品列表 ---------- */
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.pf-chip {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.pf-chip span {
+  margin-left: 4px;
+  color: var(--muted);
+}
+.pf-chip:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.pf-chip[aria-selected='true'] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.pf-chip[aria-selected='true'] span {
+  color: #5b6378;
+}
+.pf-empty {
+  padding: 72px 24px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius);
+}
+
+/* ---------- 作品內頁 ---------- */
+.pf-crumbs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.pf-crumbs a:hover {
+  color: var(--text) !important;
+}
+.pf-detail {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.pf-gallery-main {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.pf-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.pf-thumb {
+  flex: none;
+  width: 84px;
+  height: 64px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #070a14;
+  opacity: 0.55;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s;
+}
+.pf-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pf-thumb:hover {
+  opacity: 0.85;
+}
+.pf-thumb[aria-current='true'] {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.pf-info {
+  position: sticky;
+  top: 96px;
+}
+.pf-info-title {
+  font-size: 32px;
+  font-weight: 700;
+}
+.pf-badge {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 3px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+}
+.pf-info-block {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.pf-info-block h2 {
+  margin-bottom: 12px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.pf-info-block p {
+  margin: 0 0 6px;
+}
+.pf-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.pf-list li {
+  position: relative;
+  padding-left: 18px;
+}
+.pf-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--pink);
+}
+.pf-game-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pf-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.pf-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 17px;
+}
+.pf-pager-link span {
+  font-size: 13px;
+}
+.pf-pager-link.is-right {
+  text-align: right;
+}
+.pf-pager-link:hover {
+  color: var(--accent) !important;
+}
+
+/* ---------- 頁尾 ---------- */
+.pf-footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.pf-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 0;
+  font-size: 14px;
+}
+
+/* ---------- 響應式 ---------- */
+@media (max-width: 960px) {
+  .pf-hero-inner,
+  .pf-detail,
+  .pf-about {
+    grid-template-columns: 1fr;
+  }
+  .pf-hero {
+    padding-top: 56px;
+  }
+  .pf-hero-stack {
+    max-width: 520px;
+  }
+  .pf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pf-cats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pf-info {
+    position: static;
+  }
+  .pf-about {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pf-container {
+    width: calc(100% - 32px);
+  }
+  .pf-nav-links {
+    gap: 18px;
+  }
+  .pf-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .pf-cats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pf-contact {
+    padding: 28px 22px;
+  }
+  .pf-section {
+    padding: 40px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf * {
+    transition: none !important;
+  }
+}

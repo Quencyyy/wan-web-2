@@ -15,13 +15,26 @@ import InteriorPage from './InteriorPage.jsx'
 import FacePage from './FacePage.jsx'
 import EventsPage from './EventsPage.jsx'
 import NotFound from './NotFound.jsx'
+import Layout from './portfolio/Layout.jsx'
+import HomePage from './portfolio/HomePage.jsx'
+import WorksPage from './portfolio/WorksPage.jsx'
+import WorkDetailPage from './portfolio/WorkDetailPage.jsx'
 
 const router = createBrowserRouter([
   {
     path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'works', element: <WorksPage /> },
+      { path: 'works/:slug', element: <WorkDetailPage /> },
+    ],
+  },
+  // 舊版設計，保留在 /legacy 方便對照
+  {
     element: <Root />,
     children: [
-      { index: true, element: <App /> },
+      { path: '/legacy', element: <App /> },
       { path: '/theme-select.html', element: <ThemeSelectPage /> },
       { path: '/map-select.html', element: <MapSelectPage /> },
       { path: '/interior-select.html', element: <InteriorSelectPage /> },
