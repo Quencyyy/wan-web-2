@@ -71,10 +71,29 @@ export default function HomePage() {
           </div>
           <div className="counter-card counter-contact" id="contact">
             <p className="counter-kicker">交流・合作</p>
-            <h2>想一起做點什麼？</h2>
-            <p className="pf-muted">合作邀約、交流或只是想聊聊作品，都歡迎到 Discord 找我。</p>
+            <h2>來 Discord 一起玩</h2>
+            <p className="pf-muted">新作品、遊戲揪團、卡比同好都在這裡，合作邀約也歡迎直接來找我。</p>
+            <ul className="contact-perks">
+              <li>
+                <strong>新作品搶先看</strong>
+                <span>娃娃、唱片、臉譜的新系列都會先在群裡發表</span>
+              </li>
+              <li>
+                <strong>遊戲揪團</strong>
+                <span>各種聯機遊戲找人一起玩，不定期辦比賽</span>
+              </li>
+              <li>
+                <strong>卡比愛好家</strong>
+                <span>喜歡卡比就來，一堆可愛表符隨你用</span>
+              </li>
+            </ul>
             <div className="counter-actions">
-              <a href="#" className="btn btn-primary">
+              <a
+                href="https://discord.gg/H7SsPu9FeM"
+                className="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 加入 Discord
               </a>
             </div>
