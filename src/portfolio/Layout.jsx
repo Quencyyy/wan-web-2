@@ -28,7 +28,7 @@ export default function Layout() {
             WAN
           </Link>
           <nav className="pf-nav-links">
-            <NavLink to="/works">作品</NavLink>
+            <NavLink to="/works">收藏櫃</NavLink>
             <Link to="/#about">關於</Link>
             <Link to="/#contact" className="pf-nav-cta">
               聯絡
@@ -44,7 +44,7 @@ export default function Layout() {
       <footer className="pf-footer">
         <div className="pf-container pf-footer-inner">
           <span>© {new Date().getFullYear()} WAN</span>
-          <span className="pf-muted">Minecraft 方塊娃娃創作</span>
+          <span>Minecraft 方塊娃娃收藏櫃</span>
         </div>
       </footer>
     </div>

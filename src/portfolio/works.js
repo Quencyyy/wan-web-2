@@ -56,7 +56,11 @@ function parseContent(raw) {
       else details.push(line)
     }
   }
-  return { title, details, notes, warp, ended }
+  // 盒子正面標的「N 款」：取第一個「數字 + 款／隻」
+  const m = details.join(' ').match(/(\d+)\s*(款|隻)/)
+  const count = m ? Number(m[1]) : null
+
+  return { title, details, notes, warp, ended, count }
 }
 
 export const works = Object.entries(textModules)
