@@ -6,7 +6,7 @@ import themeDollCover     from './assets/cover/theme-doll.webp'
 import mapArtCover        from './assets/cover/map-art.webp'
 import interiorDecorCover from './assets/cover/interior-decor.webp'
 import facePaintCover     from './assets/cover/face-paint.webp'
-import eventsCover        from './assets/cover/events.webp'
+import eventsCover        from './assets/cover/Events.webp'
 
 const teamMembers = [
     {
