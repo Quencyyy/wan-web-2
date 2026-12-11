@@ -9,6 +9,7 @@ html.pf-root body {
 }
 html.pf-root body {
   display: block;
+  place-items: normal; /* 舊版的置中會讓整個新版縮成內容寬度 */
 }
 
 .pf {
@@ -40,6 +41,10 @@ html.pf-root body {
 .pf *::before,
 .pf *::after {
   box-sizing: border-box;
+}
+.pf-detail > *,
+.pf-grid > * {
+  min-width: 0;
 }
 
 .pf a {
@@ -175,7 +180,7 @@ html.pf-root body {
 }
 .pf-hero-inner {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 56px;
   align-items: center;
 }
@@ -281,7 +286,7 @@ html.pf-root body {
 /* ---------- 作品卡片 ---------- */
 .pf-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 .pf-card {
@@ -318,9 +323,11 @@ html.pf-root body {
   background: var(--img) center / cover;
   filter: blur(24px) brightness(0.55) saturate(1.2);
 }
+/* 圖片絕對定位在固定比例的框裡，不論直圖橫圖，框的大小都不變 */
 .pf-card-media img,
 .pf-gallery-main img {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -358,7 +365,7 @@ html.pf-root body {
 /* ---------- 類別 ---------- */
 .pf-cats {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
 }
 .pf-cat {
@@ -407,7 +414,7 @@ html.pf-root body {
 /* ---------- 關於 / 聯絡 ---------- */
 .pf-about {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 48px;
   padding-top: 40px;
   border-top: 1px solid var(--line);
@@ -508,7 +515,7 @@ html.pf-root body {
 }
 .pf-detail {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 48px;
   align-items: start;
 }
@@ -659,7 +666,7 @@ html.pf-root body {
     grid-template-columns: repeat(2, 1fr);
   }
   .pf-cats {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .pf-info {
     position: static;
