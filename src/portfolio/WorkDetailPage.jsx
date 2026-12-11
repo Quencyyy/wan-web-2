@@ -124,6 +124,13 @@ export default function WorkDetailPage() {
             <div className="back-body">
               <h1 className="back-title">{work.title}</h1>
               <p className="back-sub">WAN 方塊娃娃 · {cat?.name}系列</p>
+              {work.desc?.length > 0 && (
+                <div className="back-desc">
+                  {work.desc.map((d) => (
+                    <p key={d}>{d}</p>
+                  ))}
+                </div>
+              )}
 
               {work.details.length > 0 && (
                 <div className="back-block">
@@ -140,7 +147,7 @@ export default function WorkDetailPage() {
                 <span className="barcode" aria-hidden="true" />
                 <div className="back-warp">
                   <span className="back-warp-label">收藏編號</span>
-                  <code>WAN-{String(work.serial).padStart(3, '0')}</code>
+                  <code>{work.code}</code>
                 </div>
               </div>
             </div>

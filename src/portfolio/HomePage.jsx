@@ -4,9 +4,11 @@ import ToyBox from './ToyBox'
 import { works } from './works'
 
 export default function HomePage() {
-  const featured = works[0]
-  const oldest = works[works.length - 1]
-  const dolls = works.reduce((n, w) => n + (w.count ?? 0), 0)
+  // 主打與時間軸用主題娃娃系列（works 依類別排，主題娃娃在最前面）
+  const dollWorks = works.filter((w) => w.category === 'theme-doll')
+  const featured = dollWorks[0] ?? works[0]
+  const oldest = dollWorks[dollWorks.length - 1] ?? works[works.length - 1]
+  const dolls = dollWorks.reduce((n, w) => n + (w.count ?? 0), 0)
 
   return (
     <>
