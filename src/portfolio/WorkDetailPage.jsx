@@ -16,7 +16,7 @@ export default function WorkDetailPage() {
   useEffect(() => {
     if (!work) return
     const onKey = (e) => {
-      if (e.key === 'ArrowRight') setActive((i) => Math.min(i + 1, work.images.length - 1))
+      if (e.key === 'ArrowRight') setActive((i) => Math.min(i + 1, work.slides.length - 1))
       if (e.key === 'ArrowLeft') setActive((i) => Math.max(i - 1, 0))
     }
     window.addEventListener('keydown', onKey)
@@ -37,7 +37,8 @@ export default function WorkDetailPage() {
   const cat = categories.find((c) => c.id === work.category)
   const newer = works[index - 1]
   const older = works[index + 1]
-  const n = work.images.length
+  const n = work.slides.length
+  const slide = work.slides[active]
 
   return (
     <section className="detail" style={{ '--c': color }}>
@@ -53,8 +54,21 @@ export default function WorkDetailPage() {
           {/* 盒子正面：窗口就是相簿 */}
           <div className="detail-front">
             <ToyBox work={work} size="xl" as="div">
-              <span className="tb-img" style={{ '--img': `url("${work.images[active]}")` }}>
-                <img src={work.images[active]} alt={`${work.title} 圖片 ${active + 1}`} />
+              <span className="tb-img" style={{ '--img': `url("${work.cover}")` }}>
+                {slide.video ? (
+                  <video
+                    key={slide.src}
+                    src={slide.src}
+                    poster={work.cover}
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                ) : (
+                  <img src={slide.src} alt={`${work.title} 圖片 ${active + 1}`} />
+                )}
               </span>
               {n > 1 && (
                 <>
@@ -85,16 +99,16 @@ export default function WorkDetailPage() {
 
             {n > 1 && (
               <div className="blisters">
-                {work.images.map((src, i) => (
+                {work.slides.map((sl, i) => (
                   <button
-                    key={src}
+                    key={sl.src}
                     type="button"
-                    className="blister"
+                    className={`blister${sl.video ? ' is-video' : ''}`}
                     aria-current={i === active}
-                    aria-label={`第 ${i + 1} 張`}
+                    aria-label={sl.video ? `第 ${i + 1} 個（影片）` : `第 ${i + 1} 張`}
                     onClick={() => setActive(i)}
                   >
-                    <img src={src} alt="" />
+                    <img src={sl.video ? work.cover : sl.src} alt="" />
                   </button>
                 ))}
               </div>

@@ -5,6 +5,7 @@ import { works } from './works'
 
 export default function HomePage() {
   const featured = works[0]
+  const oldest = works[works.length - 1]
   const dolls = works.reduce((n, w) => n + (w.count ?? 0), 0)
 
   return (
@@ -17,7 +18,7 @@ export default function HomePage() {
             </p>
             <h1 className="hero-title">方塊娃娃收藏櫃</h1>
             <p className="hero-lede">
-              把喜歡的角色做成 Minecraft 方塊娃娃，一個系列一盒。從飛天小女警到章魚P的原罪，櫃子裡已經擺了{' '}
+              把喜歡的角色做成 Minecraft 方塊娃娃，一個系列一盒。從{oldest.title}到{featured.title}，櫃子裡已經擺了{' '}
               {works.length} 盒。
             </p>
             <ul className="hero-tags">
