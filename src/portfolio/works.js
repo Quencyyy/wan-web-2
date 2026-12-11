@@ -27,40 +27,32 @@ const imageModules = import.meta.glob('../assets/image/Theme Doll/*/*.{png,jpg,j
   import: 'default',
 })
 
-const isWarp = (l) => /\/warp\s+\S+/.test(l)
+// 公開作品集不放販售／交易資訊：價格、預購、競標、扭蛋抽獎、交換、傳點等句子一律不顯示
+// （content.txt 原文保留不動，只是網站不顯示）
+// 「兌換」是遊戲內集滿換獎勵，不算交易，所以只擋單獨的「換」
+const isCommerce = (l) => /價|購|售|店|競標|outlet|(?<!兌)換|限量|抽取|抽獎|扭蛋|機台|傳點|\/warp/i.test(l)
+// 「<活動已結束>」這類販售期狀態也不顯示，之後改用發表日期
 const isStatus = (l) => /^<.*>$/.test(l) || /已結束/.test(l)
 const isLabel = (l) => /[：:]$/.test(l)
 
 function parseContent(raw) {
   const lines = raw.trim().split(/\r?\n/).map((l) => l.trim())
   const title = lines[0].replace(/^##\s*/, '').trim()
-  const rest = lines.slice(1).filter(Boolean)
-
-  let warp = ''
-  let ended = false
   const details = []
-  const notes = []
 
-  for (const line of rest) {
-    if (isWarp(line)) {
-      warp = line.match(/\/warp\s+\S+/)[0]
-    } else if (isStatus(line)) {
-      ended = true
-      notes.push(line.replace(/^<|>$/g, ''))
-    } else if (isLabel(line)) {
-      // 「全組配套：」這類小標題，用版面呈現即可
-    } else {
-      // 「6款娃娃、隱藏版娃娃」這種短項目拆開；完整句子（如「…本P、全息！」）保留原樣
-      const parts = line.split('、').map((s) => s.trim()).filter(Boolean)
-      if (parts.every((p) => p.length <= 10)) details.push(...parts)
-      else details.push(line)
-    }
+  for (const line of lines.slice(1).filter(Boolean)) {
+    if (isCommerce(line) || isStatus(line) || isLabel(line)) continue
+    // 「6款娃娃、隱藏版娃娃」這種短項目拆開；完整句子（如「…本P、全息！」）保留原樣
+    const parts = line.split('、').map((x) => x.trim()).filter(Boolean)
+    if (parts.every((x) => x.length <= 12)) details.push(...parts)
+    else details.push(line)
   }
+
   // 盒子正面標的「N 款」：取第一個「數字 + 款／隻」
   const m = details.join(' ').match(/(\d+)\s*(款|隻)/)
   const count = m ? Number(m[1]) : null
 
-  return { title, details, notes, warp, ended, count }
+  return { title, details, count }
 }
 
 export const works = Object.entries(textModules)

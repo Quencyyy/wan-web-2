@@ -25,7 +25,6 @@ export default function ToyBox({ work, size = 'md', as = 'link', children }) {
         <span className="tb-title">{work.title}</span>
         <span className="tb-meta">
           {work.count && <span className="tb-pill">{work.count} 款</span>}
-          {work.ended && <span className="tb-pill is-ended">已結束</span>}
         </span>
       </span>
     </>

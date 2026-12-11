@@ -10,7 +10,6 @@ export default function WorkDetailPage() {
   const work = works[index]
   const color = useSeriesColor(work?.cover)
   const [active, setActive] = useState(0)
-  const [copied, setCopied] = useState(false)
 
   useEffect(() => setActive(0), [slug])
 
@@ -38,18 +37,7 @@ export default function WorkDetailPage() {
   const cat = categories.find((c) => c.id === work.category)
   const newer = works[index - 1]
   const older = works[index + 1]
-  const notes = work.notes.filter((n) => !/已結束/.test(n))
   const n = work.images.length
-
-  const copyWarp = async () => {
-    try {
-      await navigator.clipboard.writeText(work.warp)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch {
-      /* 不支援剪貼簿時忽略 */
-    }
-  }
 
   return (
     <section className="detail" style={{ '--c': color }}>
@@ -120,7 +108,6 @@ export default function WorkDetailPage() {
               <span>No.{String(work.serial).padStart(2, '0')}</span>
             </div>
             <div className="back-body">
-              {work.ended && <span className="stamp">已結束</span>}
               <h1 className="back-title">{work.title}</h1>
               <p className="back-sub">WAN 方塊娃娃 · {cat?.name}系列</p>
 
@@ -135,27 +122,13 @@ export default function WorkDetailPage() {
                 </div>
               )}
 
-              {notes.length > 0 && (
-                <div className="back-block">
-                  <h2>備註</h2>
-                  {notes.map((t) => (
-                    <p key={t}>{t}</p>
-                  ))}
+              <div className="back-code">
+                <span className="barcode" aria-hidden="true" />
+                <div className="back-warp">
+                  <span className="back-warp-label">收藏編號</span>
+                  <code>WAN-{String(work.serial).padStart(3, '0')}</code>
                 </div>
-              )}
-
-              {work.warp && (
-                <div className="back-code">
-                  <span className="barcode" aria-hidden="true" />
-                  <div className="back-warp">
-                    <span className="back-warp-label">遊戲內傳點</span>
-                    <code>{work.warp}</code>
-                  </div>
-                  <button type="button" className="btn btn-dark btn-sm" onClick={copyWarp}>
-                    {copied ? '已複製' : '複製'}
-                  </button>
-                </div>
-              )}
+              </div>
             </div>
           </aside>
         </div>

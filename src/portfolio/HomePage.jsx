@@ -67,14 +67,13 @@ export default function HomePage() {
             </p>
           </div>
           <div className="counter-card counter-contact" id="contact">
-            <p className="counter-kicker">訂製・合作</p>
-            <h2>想要一盒自己的娃娃？</h2>
-            <p className="pf-muted">歡迎到 Discord 找我，或在遊戲內傳送到商店。</p>
+            <p className="counter-kicker">交流・合作</p>
+            <h2>想一起做點什麼？</h2>
+            <p className="pf-muted">合作邀約、交流或只是想聊聊作品，都歡迎到 Discord 找我。</p>
             <div className="counter-actions">
               <a href="#" className="btn btn-primary">
                 加入 Discord
               </a>
-              <code className="warp">/warp wan10jen</code>
             </div>
           </div>
         </div>
