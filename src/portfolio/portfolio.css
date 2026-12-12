@@ -718,7 +718,7 @@ a.tb:hover .tb-glare {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin: 26px 0 32px;
+  margin: 26px 0 30px;
   padding: 0;
   list-style: none;
 }
@@ -748,12 +748,55 @@ a.tb:hover .tb-glare {
   position: relative;
   z-index: 2;
 }
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
+.hero-scroll {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-soft) !important;
   animation: rise 0.7s ease both 0.85s;
+}
+.hero-scroll:hover {
+  color: var(--pink-deep) !important;
+}
+/* 粉紅泡泡裡一個往下的箭頭，輕輕彈跳 */
+.hero-scroll-dot {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff9cc5, var(--pink));
+  box-shadow:
+    0 4px 0 var(--pink-deep),
+    0 10px 16px -6px rgba(226, 86, 143, 0.55);
+  animation: hop 1.6s var(--bounce) infinite 1.6s;
+}
+.hero-scroll-dot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.hero-scroll:hover .hero-scroll-dot {
+  animation-duration: 0.8s;
+}
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(8px);
+  }
 }
 
 .sparkle {

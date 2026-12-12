@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import Cabinet from './Cabinet'
 import { works } from './works'
 
@@ -31,8 +30,7 @@ export default function HomePage() {
               ))}
             </h1>
             <p className="hero-lede">
-              把喜歡的角色做成 Minecraft 方塊娃娃，一個系列一盒。從{oldest.title}到{featured.title}，櫃子裡已經擺了{' '}
-              {works.length} 盒。
+              把喜歡的角色做成 Minecraft 方塊娃娃，一個系列一盒。從{oldest.title}到{featured.title}，一盒一盒慢慢收進櫃子裡。
             </p>
             <ul className="hero-tags">
               <li>
@@ -45,18 +43,18 @@ export default function HomePage() {
                 最新 <strong>{featured.title}</strong>
               </li>
             </ul>
-            <div className="hero-actions">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => document.getElementById('cabinet')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                逛逛收藏櫃
-              </button>
-              <Link to={`/works/${featured.slug}`} className="btn btn-ghost">
-                打開最新一盒
-              </Link>
-            </div>
+            {/* 往下捲的小提示：收藏櫃本身就有分類標籤，這裡不再放按鈕 */}
+            <a
+              href="#cabinet"
+              className="hero-scroll"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('cabinet')?.scrollIntoView({ behavior: 'smooth' })
+              }}
+            >
+              <span className="hero-scroll-text">往下逛逛</span>
+              <span className="hero-scroll-dot" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
