@@ -5,7 +5,7 @@ import './portfolio.css'
 export default function Layout() {
   const { pathname, hash } = useLocation()
 
-  // 舊版頁面把 html/body 鎖成不能捲動，新版掛載時解除
+  // 在 html 掛上 pf-root，讓網站的底色與捲動設定套用到 html/body
   useEffect(() => {
     document.documentElement.classList.add('pf-root')
     return () => document.documentElement.classList.remove('pf-root')

@@ -16,7 +16,7 @@ html.pf-root body {
 }
 html.pf-root body {
   display: block;
-  place-items: normal; /* 舊版的置中會讓整個新版縮成內容寬度 */
+  place-items: normal; /* index.css 的置中會讓整個網站縮成內容寬度 */
 }
 
 .pf {
@@ -39,6 +39,8 @@ html.pf-root body {
 
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column; /* 內容短時頁尾也貼在畫面底部 */
   width: 100%;
   min-height: 100vh;
   /* 圓點壁紙 */
@@ -1422,6 +1424,9 @@ a.tb:hover .tb-glare {
 }
 
 /* ---------- 頁尾 ---------- */
+.pf > main {
+  flex: 1;
+}
 .pf-footer {
   border-top: 2px dotted rgba(255, 126, 179, 0.45);
   background: rgba(255, 255, 255, 0.5);
@@ -1555,4 +1560,32 @@ a.tb:hover .tb-glare {
     translate: none;
     scale: none;
   }
+}
+
+/* ---------- 找不到頁面 ---------- */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 96px 0 120px;
+  text-align: center;
+}
+.notfound-code {
+  font-family: var(--pop);
+  font-size: clamp(72px, 14vw, 140px);
+  line-height: 1;
+  color: var(--pink);
+  text-shadow: 0 8px 0 var(--blush);
+  animation: jelly 1.2s var(--bounce) 0.2s;
+}
+.notfound-title {
+  font-size: clamp(28px, 4vw, 40px);
+}
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
 }
